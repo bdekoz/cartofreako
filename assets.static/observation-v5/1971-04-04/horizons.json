@@ -1,0 +1,166 @@
+{
+  "checks": {
+    "mars": {
+      "dec_deg": -23.260597626,
+      "ra_deg": 285.281218448,
+      "solution": "Mars (499)                      {source: mar099}"
+    },
+    "moon": {
+      "dec_deg": 21.201253144,
+      "ra_deg": 125.694026919,
+      "solution": "Moon (301)                      {source: DE441}"
+    }
+  },
+  "objects": [
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio"
+      ],
+      "dec_deg": 15.873606437,
+      "id": "sbdb-ceres",
+      "kind": "asteroid",
+      "name": "Ceres",
+      "ra_deg": 49.955420342,
+      "solution": "Ceres (2000001)                 {source: dawn_final}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%272000001%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio"
+      ],
+      "dec_deg": -19.134405125,
+      "id": "sbdb-vesta",
+      "kind": "asteroid",
+      "name": "Vesta",
+      "ra_deg": 293.929936115,
+      "solution": "Vesta (2000004)                 {source: dawn_final}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%272000004%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio"
+      ],
+      "dec_deg": 16.919928229,
+      "id": "sbdb-eros",
+      "kind": "asteroid",
+      "name": "Eros",
+      "ra_deg": 24.256609227,
+      "solution": "433 Eros (A898 PA)              {source: JPL#659}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27433%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio"
+      ],
+      "dec_deg": 18.71111542,
+      "id": "sbdb-apophis",
+      "kind": "asteroid",
+      "name": "Apophis",
+      "ra_deg": 64.722719259,
+      "solution": "99942 Apophis (2004 MN4)        {source: JPL#220}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2799942%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio",
+        "ultraviolet"
+      ],
+      "dec_deg": 6.061119767,
+      "id": "sbdb-halley",
+      "kind": "comet",
+      "name": "1P/Halley",
+      "ra_deg": 113.971314565,
+      "solution": "1P/Halley                       {source: JPL#75}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D1P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio",
+        "ultraviolet"
+      ],
+      "dec_deg": -18.304564614,
+      "id": "sbdb-encke",
+      "kind": "comet",
+      "name": "2P/Encke",
+      "ra_deg": 329.922775153,
+      "solution": "2P/Encke                        {source: JPL#K273/32}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D2P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    {
+      "bands": [
+        "infrared",
+        "optical",
+        "radio",
+        "ultraviolet"
+      ],
+      "dec_deg": -10.199352462,
+      "id": "sbdb-67p",
+      "kind": "comet",
+      "name": "67P/Churyumov-Gerasimenko",
+      "ra_deg": 213.814860302,
+      "solution": "67P/Churyumov-Gerasimenko       {source: JPL#K284/1}",
+      "source_url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D67P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    }
+  ],
+  "omitted": {},
+  "responses": {
+    "67p": {
+      "retrieved_at": "2026-11-29T19:12:52Z",
+      "sha256": "e10f25f565ff14f99bd04b51f6184b377321c7eb4081a4efd7d8f838dbbedcbc",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D67P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "apophis": {
+      "retrieved_at": "2026-11-29T19:13:41Z",
+      "sha256": "c4d0f1ee249480a9e840bc2c161cf4383eaad8b12b1e3d81142453910c15cef4",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%2799942%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "ceres": {
+      "retrieved_at": "2026-11-29T19:12:50Z",
+      "sha256": "bde728d1c3af5321b16cf5b8ced72689c4345e198c2299def857a944e943a5dd",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%272000001%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "encke": {
+      "retrieved_at": "2026-11-29T19:12:52Z",
+      "sha256": "da5af0f02a278482e3331510f586c0fb4e489d5635fe3ae1f7e2422d0bca050b",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D2P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "eros": {
+      "retrieved_at": "2026-11-29T19:13:40Z",
+      "sha256": "72ff5c9f312a44fddf663cd3fbbf8edc9a3b8bdd5b9e44f85e4fcd24b6a23f09",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27433%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "halley": {
+      "retrieved_at": "2026-11-29T19:12:51Z",
+      "sha256": "f5e669a1c0657f03c8d786f9b43570796b6f06a2c88b916711774b836f6bc16b",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27DES%3D1P%3B+CAP%3B%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "mars": {
+      "retrieved_at": "2026-11-29T19:12:52Z",
+      "sha256": "0bf4bbd17a82a69c51f2a4461c27f2b63b60d1481b38cfd2d905875d2309d7bb",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27499%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "moon": {
+      "retrieved_at": "2026-11-29T19:12:52Z",
+      "sha256": "8d912171090f95d382c4e3c83a56a2c816adb558cf0ee645871353d032b914ab",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%27301%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    },
+    "vesta": {
+      "retrieved_at": "2026-11-29T19:12:50Z",
+      "sha256": "a48f3d3a1c73985cbefc6edca02bdbecb0f0fd15d1140a28e20e78a697c65c99",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND=%272000004%27&EPHEM_TYPE=OBSERVER&CENTER=500%40399&TLIST=2441045.7986111110&QUANTITIES=1&ANG_FORMAT=DEG&CAL_FORMAT=JD&CSV_FORMAT=YES&EXTRA_PREC=YES"
+    }
+  },
+  "timestamp": "1971-04-04T07:10:00Z"
+}

@@ -145,13 +145,13 @@ def marker(parent, record, shape, x, y, radius, identifier, *, foreground=FG, ba
     return group
 
 
-def refine_groundstations(approved, config, projection, *, profile_path=None, recipe=None):
+def refine_groundstations(approved, config, projection, *, profile_path=None, recipe=None, source_base=ROOT):
     capability = json.loads((ROOT/config['capability_config']).read_text())
     profile_path = Path(profile_path or ROOT/capability['source_profile']).resolve()
     profile = json.loads(profile_path.read_text())
     input_path = profile_path.parent/profile['source']['geojson']
-    capability['source'] = str(input_path.relative_to(ROOT)) if input_path.is_relative_to(ROOT) else str(input_path)
-    capability['source_profile'] = str(profile_path.relative_to(ROOT)) if profile_path.is_relative_to(ROOT) else str(profile_path)
+    capability['source'] = str(input_path.relative_to(source_base)) if input_path.is_relative_to(source_base) else str(input_path)
+    capability['source_profile'] = str(profile_path.relative_to(source_base)) if profile_path.is_relative_to(source_base) else str(profile_path)
     foreground, background = (recipe['text'], recipe['background']) if recipe else (FG, BG)
     if digest(input_path) != profile['source']['gateways_sha256']:
         raise ValueError('Groundstation input differs from its pinned profile')
@@ -215,8 +215,9 @@ def refine_groundstations(approved, config, projection, *, profile_path=None, re
 
 def orbital_source(native, plate, recipe):
     source = deepcopy(native)
-    if plate == 'SLSL3':
-        starlink = source.xpath('//*[@id="starlink"]')[0]
+    starlink_layers = source.xpath('//*[@id="starlink"]')
+    if plate == 'SLSL3' and starlink_layers:
+        starlink = starlink_layers[0]
         ids = CAP.layer(starlink,'starlink-id','id')
         for label in source.xpath('//*[@id="starlink-name"]/*'):
             copy = deepcopy(label)
@@ -472,7 +473,7 @@ def observer_notes(plate, scope):
     return notes[plate]
 
 
-def source_keys(source, plate, profile, config, evidence):
+def source_keys(source, plate, profile, config, evidence, *, native_group_names=False):
     keys=[]
     if plate=='SLSL1':
         objects=source.xpath('.//*[@data-kind]')
@@ -487,7 +488,10 @@ def source_keys(source, plate, profile, config, evidence):
             samples=group.xpath('.//*[@data-marker-shape]')
             if count and samples:
                 ident=group.get('data-display-group')
-                keys.append((names.get(ident,ident.replace('-',' ').title())+f' / {count:,}',samples[0]))
+                label = names.get(ident,ident.replace('-',' ').title())
+                if native_group_names:
+                    label = group.findtext('{'+NS+'}title') or label
+                keys.append((label+f' / {count:,}',samples[0]))
     else:
         for kind in CAPABILITIES:
             example={'capability':kind,'status':'reported-operational','aperture_proxy_m2':50}
@@ -517,18 +521,20 @@ def icon(parent, sample, x, y, identifier):
     group.append(copy)
 
 
-def make_legend(plate, scope, source, config, profile, evidence, timestamp):
+def make_legend(plate, scope, source, config, profile, evidence, timestamp, *, observation=None):
     w,h=[v/25.4 for v in config['legend_mm']]
     root=sheet(plate,scope,'legend',(w,h))
     root.set('data-palette-reversed','true')
-    root.set('data-observer-notes',observer_notes(plate,scope))
+    observer = observation['observer'] if observation else observer_notes(plate,scope)
+    root.set('data-observer-notes',observer)
     tx(root,.45,.65,plate+' / '+TITLES[plate],27,BG,font_weight='700')
-    tx(root,.45,1.04,('World' if scope=='world' else 'USA / mainland, Alaska and Hawaii')+'  |  '+timestamp,12,BG)
+    caption = observation['caption'] if observation else ('World' if scope=='world' else 'USA / mainland, Alaska and Hawaii')+'  |  '+timestamp
+    tx(root,.45,1.04,caption,12,BG)
     col=(w-1.3)/3
     xs=[.45,.65+col,.85+2*col]
     y=1.65
-    tx(root,xs[0],y,'Symbols / full source population',15,BG,font_weight='700'); y+=.42
-    keys=source_keys(source,plate,profile,config,evidence)
+    tx(root,xs[0],y,'Plotted symbols' if observation else 'Symbols / full source population',15,BG,font_weight='700'); y+=.42
+    keys=source_keys(source,plate,profile,config,evidence,native_group_names=bool(observation))
     for i,(label,sample) in enumerate(keys):
         icon(root,sample,xs[0]+.17,y-.04,f'key-{i}')
         rows=wrap(label,10.5,col-.6)
@@ -565,7 +571,7 @@ def make_legend(plate, scope, source, config, profile, evidence, timestamp):
     x=xs[1];y=1.65
     tx(root,x,y,'Observer notes',15,BG,font_weight='700'); y+=.4
     notes=el('g',root,id='observer-notes')
-    y=paragraph(notes,x,y,observer_notes(plate,scope),col,12)
+    y=paragraph(notes,x,y,observer,col,12)
     y+=.2
     tx(root,x,y,'How to read the plate',15,BG,font_weight='700');y+=.4
     common={'SLSL1':['Stellar glyph sizes follow source magnitude; colors retain the source bins. Aquamarine circles identify exoplanet hosts. Planet disks are fixed display glyphs; thin dashed outlines encode true angular extent. Rays are decorative.',
@@ -582,13 +588,15 @@ def make_legend(plate, scope, source, config, profile, evidence, timestamp):
                      'The minimum radius remains 0.04 in. Radius = 0.04 + 2 x (previous radius - 0.04): the low-to-high radius span doubles. This is an enhanced display scale, not direct area proportionality to aperture. Unknown sizes and PoPs keep their previous size.',
                      (f'{evidence["summary"]["sized_sites"]} antenna records have a size proxy; {evidence["summary"]["unknown_size_sites"]} do not. The {evidence["summary"]["kinds"]["antenna-site"]} antenna records include proposed and retired sites. A source record is not necessarily a unique operating installation. Links include backbone and community satellite links; they are not all fibre.' if plate=='SLSL4' else ''),
                      'Filled continental land and the consolidated Antarctic inset are removed. Cluster displacement is recomputed to keep the larger marks apart; tethers retain the source-location connection.']}
-    for note in common[plate]:
+    for note in (observation['reading'] if observation else common[plate]):
         y=paragraph(root,x,y,note,col,11)
     if y>h-.7:
         raise ValueError('Legend notes overflow '+plate)
     x=xs[2];y=1.65
     tx(root,x,y,'Sources / calculation',15,BG,font_weight='700'); y+=.4
-    if plate=='SLSL1':
+    if observation:
+        sources = list(observation['sources'])
+    elif plate=='SLSL1':
         sources=['Gaia DR3 / ESA: bright stars. NASA Exoplanet Archive: host systems. NASA/JPL: approximate Solar System positions; curated persistent and transient sources.',
                  'Source IDs, per-object URLs, coordinates, counts and source glyph colors remain in the editable SVG. The source artwork and its SHA-256 are recorded in sources/input-manifest.json.',
                  'https://gea.esac.esa.int/archive/', 'https://exoplanetarchive.ipac.caltech.edu/', 'https://ssd.jpl.nasa.gov/',
@@ -616,7 +624,8 @@ def make_legend(plate, scope, source, config, profile, evidence, timestamp):
         y=paragraph(root,x,y,note,col,10.5)
     if y>h-.7:
         raise ValueError('Legend sources overflow '+plate)
-    tx(root,.45,h-.3,'STARLINK STAR LIGHT / v3 / '+plate+' / '+scope.upper()+' / A3 landscape / 420 x 297 mm',9,BG)
+    version = 'v5' if observation else 'v3'
+    tx(root,.45,h-.3,'STARLINK STAR LIGHT / '+version+' / '+plate+' / '+scope.upper()+' / A3 landscape / 420 x 297 mm',9,BG)
     return root
 
 

@@ -1,0 +1,109 @@
+{
+  "coverage": {
+    "bad_tle_checksums": 1,
+    "eligible_rows": 58462,
+    "epoch_max": "2026-08-01T22:24:34.575264+00:00",
+    "epoch_min": "2026-07-25T21:03:44.601120+00:00",
+    "input_rows": 59343,
+    "invalid_elements": 0,
+    "later_elements": 1,
+    "launch_decay_exclusions": 1,
+    "object_types": {
+      "DEB": 9512,
+      "PAY": 18905,
+      "R/B": 2165,
+      "UNK": 4
+    },
+    "selected_ids": 30586
+  },
+  "group_sources": {
+    "galileo": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/galileo.tle",
+    "glo-ops": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/glo-ops.tle",
+    "gps-ops": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/gps-ops.tle",
+    "iridium-next": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/iridium-NEXT.tle",
+    "oneweb": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/oneweb.tle",
+    "planet": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/planet.tle",
+    "science": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/science.tle",
+    "starlink": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/starlink.tle",
+    "stations": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/stations.tle"
+  },
+  "inputs": [
+    {
+      "file": "catalog-20260801.tle",
+      "retrieved_at": "2026-11-29T19:11:33.838465+00:00",
+      "sha256": "561d4e4c4f890fb1ad5e7af244ed62aaaa0334270673a9bbe81bff27d8d1c3de",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/catalog.tle"
+    },
+    {
+      "file": "active-20260801.tle",
+      "retrieved_at": "2026-11-29T19:11:05.493165+00:00",
+      "sha256": "0d965d05b45175f16b7b88171f533244a70a53ef46772bb8cad20a21f3652efd",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/active.tle"
+    },
+    {
+      "file": "aug-starlink.tle",
+      "retrieved_at": "2026-11-29T19:14:43.064463+00:00",
+      "sha256": "c59a82ba200869da838665aa8b55abb4bd2d07c87d5a36034bbcdf7a96eb7771",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/starlink.tle"
+    },
+    {
+      "file": "aug-oneweb.tle",
+      "retrieved_at": "2026-11-29T19:14:42.921462+00:00",
+      "sha256": "8e6a7902c54390dde3de586bf9436f712554d27b6e6b405aedde67ac135736fb",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/oneweb.tle"
+    },
+    {
+      "file": "aug-gps-ops.tle",
+      "retrieved_at": "2026-11-29T19:14:42.813386+00:00",
+      "sha256": "fbfe09a7ba7a6090196a5c02a104aacada34eab9f9baeb799a1499ea59e9d6d1",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/gps-ops.tle"
+    },
+    {
+      "file": "aug-glo-ops.tle",
+      "retrieved_at": "2026-11-29T19:14:42.813794+00:00",
+      "sha256": "9fd698effd86a855913a390bfae4d46ec7e1577efd6f9da3807933ec83a123ff",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/glo-ops.tle"
+    },
+    {
+      "file": "aug-galileo.tle",
+      "retrieved_at": "2026-11-29T19:14:42.808524+00:00",
+      "sha256": "a6414e62ff91c0cd4750ecbd4ac4454764f8c55443bf500bf824b34676d6a0d0",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/galileo.tle"
+    },
+    {
+      "file": "aug-science.tle",
+      "retrieved_at": "2026-11-29T19:14:42.803623+00:00",
+      "sha256": "933ca48365e4d860d0d199af7d0b440b782052bdfb63e5bbc24c5f0be88907a3",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/science.tle"
+    },
+    {
+      "file": "aug-stations.tle",
+      "retrieved_at": "2026-11-29T19:14:42.813386+00:00",
+      "sha256": "fe9e0a54104af6ad145fbc456d9d03121fbec98146c097d7505c2f4235c13f6e",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/stations.tle"
+    },
+    {
+      "file": "aug-iridium-NEXT.tle",
+      "retrieved_at": "2026-11-29T19:14:42.802983+00:00",
+      "sha256": "5396874f72f0a1488cc0e3a6c38cd9f982b42794f52895722acb7855a45fc17a",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/iridium-NEXT.tle"
+    },
+    {
+      "file": "aug-planet.tle",
+      "retrieved_at": "2026-11-29T19:14:42.801461+00:00",
+      "sha256": "efdde9cb4a32452c95b30d4cad750829552ed6668bc0f722183f2fcfe6d8e201",
+      "url": "https://raw.githubusercontent.com/caelo-works/tle-mirror/4f5f7933306624e5d394cec361f2f13f71d10f6b/tle/planet.tle"
+    }
+  ],
+  "membership": "archived named groups and SATCAT object type",
+  "parquet_defaults": null,
+  "provider": "CelesTrak public GP catalog and named groups, Sky Intruders mirror, 1 August 2026",
+  "satcat": {
+    "file": "satcat.csv",
+    "retrieved_at": "2026-11-29T19:10:28.224772+00:00",
+    "sha256": "82e9c72c50ef54395b1ff51b08ad642464d8978b71f25d30284650a442fd748e",
+    "url": "https://celestrak.org/pub/satcat.csv"
+  },
+  "sha256": "e8aff66d3369073f0eaed9cb6fb29172511b5c3650e120fe5949fea4dca4f04e",
+  "timestamp": "2026-08-01T20:58:00Z"
+}

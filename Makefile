@@ -3724,6 +3724,14 @@ check-starlink-star-light-v3:
 	$(SLSL_PYTHON) scripts/build-starlink-star-light.py --output "$(SLSL_OUTPUT)" --check
 
 .PHONY: starlink-star-light-world check-starlink-star-light-world
+.PHONY: starlink-star-light-v5 check-starlink-star-light-v5
+starlink-star-light-v5: $(ASTRO_GENERATOR) $(ORBITING_GENERATOR) build/generation-context
+	$(SLSL_PYTHON) scripts/build-starlink-star-light-v5.py --workers "$(ASSET_JOBS)"
+
+check-starlink-star-light-v5: $(ASTRO_GENERATOR) $(ORBITING_GENERATOR)
+	$(SLSL_PYTHON) tests/test-observation-v5.py
+	$(SLSL_PYTHON) scripts/build-starlink-star-light-v5.py --check
+
 starlink-star-light-world: build/generation-context $(SLSL_NATIVE_SVGS)
 	$(SLSL_PYTHON) scripts/build-starlink-star-light.py --config config/starlink-star-light-world-20261110.json --native "$(SLSL_NATIVE_DIR)" --workers "$(ASSET_JOBS)"
 

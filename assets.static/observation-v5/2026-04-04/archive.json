@@ -1,0 +1,45 @@
+{
+  "coverage": {
+    "eligible_rows": 310077,
+    "epoch_max": "2026-04-04T04:46:26.377824+00:00",
+    "epoch_min": "2026-03-28T09:10:12.811872+00:00",
+    "input_rows": 7157222,
+    "invalid_elements": 0,
+    "later_elements": 0,
+    "launch_decay_exclusions": 30,
+    "object_types": {
+      "DEB": 9048,
+      "PAY": 17544,
+      "R/B": 2067,
+      "UNK": 9,
+      "unknown": 136
+    },
+    "selected_ids": 28804
+  },
+  "group_sources": {},
+  "inputs": [
+    {
+      "file": "tle_2026.parquet",
+      "retrieved_at": "2026-11-29T19:12:01.707759+00:00",
+      "sha256": "74078c4124005130e41a7cdcce7a4f779748e2fad25cf3332c879c0a926e950f",
+      "url": "https://huggingface.co/datasets/oxzoid/space-track-tle-history/resolve/4b4fb3a814e9f59459aacf4779def6cd183f649e/data/tle_2026.parquet"
+    },
+    {
+      "file": "eth-20260404.json",
+      "retrieved_at": "2026-11-29T19:14:49.677596+00:00",
+      "sha256": "97cf8c39b5fd45c01c8469654be58254dc976efc441d690cae0090009d3ad599",
+      "url": "https://satdb.ethz.ch/api/satellitedata/?start-datetime=20260401T0000&end-datetime=20260404T0910&without-frequency-data=True"
+    }
+  ],
+  "membership": "SATCAT object type only",
+  "parquet_defaults": "The published Parquet omits classification, element/revolution numbers and second derivative. The normalized CSV leaves classification empty and sets the unused numeric bookkeeping fields to zero.",
+  "provider": "Space-Track annual elements, Julien Simon / oxzoid public archive through 31 March 2026 and ETH Zurich Satellite Database, 1\u20134 April",
+  "satcat": {
+    "file": "satcat.csv",
+    "retrieved_at": "2026-11-29T19:10:28.224772+00:00",
+    "sha256": "82e9c72c50ef54395b1ff51b08ad642464d8978b71f25d30284650a442fd748e",
+    "url": "https://celestrak.org/pub/satcat.csv"
+  },
+  "sha256": "4468236e2bc155724f11fdc153db534e2887833b12181cb9f414c95bcc14462d",
+  "timestamp": "2026-04-04T09:10:00Z"
+}

@@ -898,9 +898,18 @@ verify(const std::string& generated,
                       generated, "data-planet-true-angular-size=\"true\"")
                       >= 7,
                     "all-sky astronomy SVG omits true planet-size outlines");
-      astro_require(token_count(generated, "data-kind=\"asteroid\"") >= 1
-                      && token_count(generated, "data-kind=\"comet\"") >= 1,
-                    "all-sky astronomy SVG omits small-body classes");
+      const auto asteroids = token_count(generated, "data-kind=\"asteroid\"");
+      const auto comets = token_count(generated, "data-kind=\"comet\"");
+      if (config.small_body_ephemeris)
+        {
+          const auto table = read_json(*config.small_body_ephemeris);
+          const auto& objects = *required_member(table, "objects", "ephemeris");
+          astro_require(objects.IsArray() && asteroids + comets == objects.Size(),
+                        "all-sky small-body count differs from the dated ephemeris");
+        }
+      else
+        astro_require(asteroids >= 1 && comets >= 1,
+                      "all-sky astronomy SVG omits small-body classes");
       astro_require(generated.find("ground-observer-horizon-segment-")
                       == std::string::npos
                       && generated.find("hubble-earth-limb-segment-")

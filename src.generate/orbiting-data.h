@@ -423,12 +423,13 @@ load_profile(const fs::path& path)
   const group_configuration primary = load_group_configuration(
     required_member(catalogs, "primary", "profile.catalogs"), directory,
     "profile.catalogs.primary");
-  orbiting_require(primary.id == "active" && primary.role == "active",
-                   "primary catalog must be the active catalog");
+  const bool historical = primary.id == "archive" && primary.role == "catalogued";
+  orbiting_require(historical || (primary.id == "active" && primary.role == "active"),
+                   "primary catalog must be active or a dated archive");
   const rj::Value& groups_value = required_member(
     catalogs, "groups", "profile.catalogs");
-  orbiting_require(groups_value.IsArray() && !groups_value.Empty(),
-                   "profile.catalogs.groups must be a nonempty array");
+  orbiting_require(groups_value.IsArray() && (historical || !groups_value.Empty()),
+                   "active profiles require catalog groups");
   std::vector<group_configuration> groups;
   std::unordered_set<std::string> group_ids;
   for (rapidjson::SizeType index = 0; index < groups_value.Size(); ++index)
@@ -449,8 +450,8 @@ load_profile(const fs::path& path)
                 + group.constellation->id);
       groups.push_back(std::move(group));
     }
-  const rj::Value& nasa = required_member(
-    catalogs, "nasa_ssc_reference", "profile.catalogs");
+  const auto nasa = catalogs.FindMember("nasa_ssc_reference");
+  orbiting_require(historical || nasa != catalogs.MemberEnd(), "missing NASA SSC reference");
   const rj::Value& snapshot = required_member(document, "snapshot", "profile");
 
   return {
@@ -464,10 +465,10 @@ load_profile(const fs::path& path)
     display_config,
     primary,
     std::move(groups),
-    directory / required_string(nasa, "file",
-                                "profile.catalogs.nasa_ssc_reference"),
-    required_string(nasa, "query_url",
-                    "profile.catalogs.nasa_ssc_reference"),
+    nasa == catalogs.MemberEnd() ? fs::path{} : directory / required_string(
+      nasa->value, "file", "profile.catalogs.nasa_ssc_reference"),
+    nasa == catalogs.MemberEnd() ? "" : required_string(
+      nasa->value, "query_url", "profile.catalogs.nasa_ssc_reference"),
     directory / required_string(snapshot, "checksum_file", "profile.snapshot"),
   };
 }
@@ -561,7 +562,8 @@ display_constellation(const orbital_object& object, const profile& config)
 }
 
 inline std::vector<orbital_object>
-load_omm_catalog(const fs::path& path, const std::string& source_url)
+load_omm_catalog(const fs::path& path, const std::string& source_url,
+                 const bool historical = false)
 {
   std::ifstream input {path};
   orbiting_require(input.good(), "failed to open OMM CSV " + path.string());
@@ -618,7 +620,8 @@ load_omm_catalog(const fs::path& path, const std::string& source_url)
         number("BSTAR"),
         number("MEAN_MOTION_DOT"),
         number("MEAN_MOTION_DDOT"),
-        {}, {}, source_url,
+        {}, {}, historical && columns.contains("ELEMENT_SOURCE") && !value("ELEMENT_SOURCE").empty()
+                  ? value("ELEMENT_SOURCE") : source_url,
       };
       orbiting_require(!object.name.empty() && !object.norad_id.empty(),
                        path.string() + ":" + std::to_string(line_number)
@@ -628,6 +631,13 @@ load_omm_catalog(const fs::path& path, const std::string& source_url)
                          && object.eccentricity < 1,
                        path.string() + ":" + std::to_string(line_number)
                          + " has invalid orbital elements");
+      if (historical && columns.contains("OBJECT_TYPE"))
+        {
+          const auto& type = value("OBJECT_TYPE");
+          object.roles.push_back(type == "DEB" ? "debris"
+                                 : type == "R/B" ? "rocket-body" : "catalogued");
+          object.group_ids.push_back(object.roles.back());
+        }
       result.push_back(std::move(object));
     }
   orbiting_require(!result.empty(), "OMM CSV has no records: " + path.string());
@@ -660,7 +670,7 @@ inline catalog_bundle
 load_catalogs(const profile& config)
 {
   std::vector<orbital_object> active = load_omm_catalog(
-    config.primary.file, config.primary.source_url);
+    config.primary.file, config.primary.source_url, config.primary.role == "catalogued");
   orbiting_require(active.size() <= config.display.maximum_active_objects,
                    "active population exceeds maximum_active_objects; review the profile budget");
   std::unordered_map<std::string, std::size_t> active_indices;
@@ -712,7 +722,7 @@ load_catalogs(const profile& config)
     }
   for (orbital_object& object : active)
     if (object.roles.empty())
-      object.roles.push_back("other-active");
+      object.roles.push_back(config.primary.role == "catalogued" ? "catalogued" : "other-active");
 
   catalog_bundle result;
   result.active_records = active.size();
@@ -982,7 +992,7 @@ display_role(const orbital_object& object)
 {
   constexpr std::array priorities {
     "debris", "megaconstellation", "navigation", "communications",
-    "earth-observation", "human-presence", "science", "other-active",
+    "earth-observation", "human-presence", "science", "rocket-body", "catalogued", "other-active",
   };
   for (const std::string_view role : priorities)
     if (std::find(object.roles.begin(), object.roles.end(), role)
@@ -1006,9 +1016,11 @@ struct propagated_object
 
 struct propagated_catalog
 {
+  struct failure { std::string id, epoch, reason; };
   std::vector<propagated_object> objects;
   std::size_t skipped_stale = 0;
   std::size_t failed_propagation = 0;
+  std::vector<failure> failures;
 };
 
 inline propagated_object
@@ -1052,9 +1064,10 @@ propagate_catalog(const catalog_bundle& input, const profile& config)
             object, config, config.calculation_time.julian_date,
             sun_altitude));
         }
-      catch (const std::exception&)
+      catch (const std::exception& error)
         {
           ++result.failed_propagation;
+          result.failures.push_back({object.norad_id, object.epoch.iso_utc, error.what()});
         }
     }
   orbiting_require(!result.objects.empty(),

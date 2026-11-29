@@ -364,6 +364,24 @@ See the [Orbital Technosphere implementation notes](docs/pages/passes/orbital-te
 for source feasibility, naming, propagation, detiling layers, and accuracy
 limits.
 
+Starlink Star Light v5 reconstructs individual observations from a civil
+date, clock time and location. For example, the pinned Detroit birth bundle
+can be retrieved and the eight-observation World edition rendered offline.
+
+```sh
+python3 scripts/fetch-observation.py --date 1971-04-04 --time 02:10 \
+  --place 'Detroit, MI, US' --offline --output build/observations/detroit
+make starlink-star-light-v5
+make check-starlink-star-light-v5
+```
+
+As of 29 November 2026, the verified gallery contains 23 World maps and
+23 A3 landscape legends. All seven past observations have orbital plates.
+Los Angeles has a predicted sky, with its orbital pair awaiting the
+31 December UTC observation. Open `output/starlink-star-light-v5/index.html`
+after building.
+[v5 observations and production record](docs/development/20261129_starlink_star_light_v5.md#production-record)
+
 Anthropocene generation defaults to two separately pinned accepted families
 for complete 2025 and partial 2026: the source-separated particulate
 observation atlas and the broad-coverage NOAA CPC temperature field:

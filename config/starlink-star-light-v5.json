@@ -1,0 +1,25 @@
+{
+  "edition": "2026-11-29",
+  "host_catalog": {
+    "edition": "2026-11-10",
+    "sha256": "a8f1a8e787b5543f859a0433bd195ba997662ee86ee5b58231b116f57ce20264"
+  },
+  "places": {
+    "Brooklyn, NY, US": [40.65010, -73.94958, 0, "America/New_York", "https://www.geonames.org/5110302/"],
+    "Cupertino, CA, US": [37.32300, -122.03218, 0, "America/Los_Angeles", "https://www.geonames.org/5341145/"],
+    "Detroit, MI, US": [42.33143, -83.04575, 0, "America/Detroit", "https://www.geonames.org/4990729/"],
+    "Makati, Philippines": [14.55027, 121.03269, 0, "Asia/Manila", "https://www.geonames.org/1703417/"],
+    "San Francisco, CA, US": [37.7749, -122.4194, 16, "America/Los_Angeles", "assets.static/astronomy/astro-profile.json"],
+    "Los Angeles, CA, US": [34.05223, -118.24368, 0, "America/Los_Angeles", "https://www.geonames.org/5368361/"]
+  },
+  "events": [
+    ["vkristen", "now", "Cupertino, CA, US", "2026-11-08", "10:04"],
+    ["vbenjamin", "birth", "Detroit, MI, US", "1971-04-04", "02:10"],
+    ["vjulia", "birth", "Brooklyn, NY, US", "1973-08-01", "16:58"],
+    ["vjulia", "now", "Brooklyn, NY, US", "2026-08-01", "16:58"],
+    ["vkristen", "birth", "Cupertino, CA, US", "1994-11-08", "10:04"],
+    ["vbenjamin", "now", "San Francisco, CA, US", "2026-04-04", "02:10"],
+    ["vabigail", "birth", "Makati, Philippines", "1972-12-30", "19:25"],
+    ["vabigail", "now", "Los Angeles, CA, US", "2026-12-30", "19:25"]
+  ]
+}

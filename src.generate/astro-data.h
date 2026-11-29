@@ -216,6 +216,7 @@ struct profile
   fs::path exoplanet_catalog;
   fs::path curated_catalog;
   std::vector<fs::path> small_body_catalogs;
+  std::optional<fs::path> small_body_ephemeris;
 };
 
 inline profile
@@ -393,6 +394,9 @@ load_profile(const fs::path& path)
       catalogs, "nasa_exoplanets", "profile.catalogs"),
     base / required_string(catalogs, "curated_sky", "profile.catalogs"),
     std::move(small_body_paths),
+    catalogs.HasMember("small_body_ephemeris")
+      ? std::optional<fs::path>(base / required_string(
+          catalogs, "small_body_ephemeris", "profile.catalogs")) : std::nullopt,
   };
 }
 
@@ -1027,8 +1031,29 @@ make_solar_system(const profile& config)
         = planet_apparent_angular_radius_deg(model, geocentric);
       result.push_back(std::move(planet));
     }
-  for (const fs::path& path : config.small_body_catalogs)
-    result.push_back(load_small_body(path, julian_date, earth));
+  if (config.small_body_ephemeris)
+    {
+      const auto table = read_json(*config.small_body_ephemeris);
+      astro_require(required_string(table, "timestamp", "ephemeris")
+                      == config.calculation_time.iso_utc,
+                    "small-body ephemeris timestamp differs from observation");
+      const auto& objects = *required_member(table, "objects", "ephemeris");
+      astro_require(objects.IsArray(), "ephemeris.objects must be an array");
+      std::unordered_set<std::string> ids;
+      for (const auto& value : objects.GetArray())
+        {
+          auto object = parse_curated_object(value, false);
+          astro_require(object.kind == "asteroid" || object.kind == "comet",
+                        "unexpected object in small-body ephemeris");
+          astro_require(ids.insert(object.id).second, "duplicate ephemeris ID: " + object.id);
+          object.detail = "JPL Horizons, geocentric ICRF, "
+            + required_string(value, "solution", "ephemeris object");
+          result.push_back(std::move(object));
+        }
+    }
+  else
+    for (const fs::path& path : config.small_body_catalogs)
+      result.push_back(load_small_body(path, julian_date, earth));
   return result;
 }
 

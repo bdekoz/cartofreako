@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <string>
 #include <string_view>
+#include <unordered_set>
 
 #include "astro-generation.h"
 
@@ -183,7 +184,15 @@ main()
 
   astro::catalogs catalogs = astro::load_catalogs(config);
   assert(catalogs.stars.size() == 500);
-  assert(catalogs.exoplanet_hosts.size() == 247);
+  const auto planets = astro::read_csv(config.exoplanet_catalog);
+  std::unordered_set<std::string> host_names;
+  for (const auto& row : planets.rows)
+    host_names.insert(astro::csv_field(planets, row, "hostname") + " system");
+  assert(!host_names.empty());
+  assert(catalogs.exoplanet_hosts.size()
+         == std::min(host_names.size(), config.display.maximum_exoplanet_hosts));
+  for (const auto& host : catalogs.exoplanet_hosts)
+    assert(host_names.erase(host.name) == 1);
   assert(catalogs.deep_sky.size() == 11);
   assert(catalogs.transients.size() == 6);
   assert(catalogs.solar_system.size() == 16);

@@ -1,0 +1,37 @@
+{
+  "coverage": {
+    "eligible_rows": 2715,
+    "epoch_max": "1972-12-30T16:39:39.479616+00:00",
+    "epoch_min": "1972-12-23T11:40:14.389824+00:00",
+    "input_rows": 180423,
+    "invalid_elements": 0,
+    "later_elements": 12,
+    "launch_decay_exclusions": 1,
+    "object_types": {
+      "DEB": 1175,
+      "PAY": 353,
+      "R/B": 229
+    },
+    "selected_ids": 1757
+  },
+  "group_sources": {},
+  "inputs": [
+    {
+      "file": "tle_1972.parquet",
+      "retrieved_at": "2026-11-29T19:10:00.164475+00:00",
+      "sha256": "8ec7c7b45c9ab847f32ba1f445e8e2c5fc7a3d096c1635d1739efa3777d74eb5",
+      "url": "https://huggingface.co/datasets/oxzoid/space-track-tle-history/resolve/4b4fb3a814e9f59459aacf4779def6cd183f649e/data/tle_1972.parquet"
+    }
+  ],
+  "membership": "SATCAT object type only",
+  "parquet_defaults": "The published Parquet omits classification, element/revolution numbers and second derivative. The normalized CSV leaves classification empty and sets the unused numeric bookkeeping fields to zero.",
+  "provider": "Space-Track annual elements, Julien Simon / oxzoid public archive",
+  "satcat": {
+    "file": "satcat.csv",
+    "retrieved_at": "2026-11-29T19:10:28.224772+00:00",
+    "sha256": "82e9c72c50ef54395b1ff51b08ad642464d8978b71f25d30284650a442fd748e",
+    "url": "https://celestrak.org/pub/satcat.csv"
+  },
+  "sha256": "a7ee89ab06fe01e279a10a127b06ec18bddfb77f1543e99bb916a77756313c0b",
+  "timestamp": "1972-12-30T11:25:00Z"
+}

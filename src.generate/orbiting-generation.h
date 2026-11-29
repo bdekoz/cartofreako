@@ -294,6 +294,8 @@ marker_style(const propagated_object& object,
   svg::color_qi color = svg::color::gray75;
   if (object.role == "megaconstellation")
     color = svg::color_qi {255, 29, 16};
+  else if (object.role == "rocket-body")
+    color = svg::color_qi {203, 133, 72};
   else if (object.role == "navigation")
     color = svg::color::gold;
   else if (object.role == "communications")
@@ -648,6 +650,11 @@ group_objects(const propagated_catalog& catalog, const profile& config,
     {"objects-human-presence", "Human presence", nullptr, {}},
   };
   std::unordered_map<std::string, std::size_t> indices;
+  if (config.primary.role == "catalogued")
+    {
+      groups.push_back({"objects-catalogued", "Catalogued objects", nullptr, {}});
+      groups.push_back({"objects-rocket-body", "Rocket bodies", nullptr, {}});
+    }
   for (std::size_t i = 0; i < groups.size(); ++i)
     indices.emplace(groups[i].id, i);
   for (const group_configuration& source : config.groups)
@@ -857,6 +864,11 @@ metadata_element(const profile& config, const product_kind product,
                  const catalog_bundle& loaded,
                  const propagated_catalog& propagated)
 {
+  std::string failures;
+  for (const auto& failure : propagated.failures)
+    failures += "<desc data-failed-norad-id=\"" + xml_escape(failure.id)
+      + "\" data-epoch=\"" + xml_escape(failure.epoch) + "\">"
+      + xml_escape(failure.reason) + "</desc>";
   return "<metadata id=\"orbital-technosphere-metadata\""
     " data-profile=\"" + xml_escape(config.path.filename().string()) + "\""
     " data-workflow=\"Orbital Technosphere\""
@@ -890,7 +902,7 @@ metadata_element(const profile& config, const product_kind product,
     " data-solar-altitude-deg=\""
       + format_number(solar_altitude_deg(
           config, config.calculation_time.julian_date)) + "\""
-    "></metadata>\n";
+    ">" + failures + "</metadata>\n";
 }
 
 inline std::string
@@ -903,7 +915,7 @@ output_basename(const product_kind product,
     spec);
 }
 
-inline void
+inline std::size_t
 generate(const generation::projection_spec& spec, const product_kind product,
          const profile& config)
 {
@@ -928,7 +940,7 @@ generate(const generation::projection_spec& spec, const product_kind product,
   add_tracks(document, context, config, loaded, product);
   const bool named_groups = std::any_of(config.groups.begin(), config.groups.end(),
     [](const group_configuration& group) { return group.constellation.has_value(); });
-  if (named_groups)
+  if (named_groups || config.primary.role == "catalogued")
     {
       const auto groups = group_objects(propagated, config, product);
       add_constellation_objects(document, context, config, product, groups);
@@ -937,6 +949,7 @@ generate(const generation::projection_spec& spec, const product_kind product,
   else
     add_role_objects(document, context, config, product, propagated);
   add_observer_site(document, context, config, product);
+  return visible_count(propagated, config, product);
 }
 
 inline std::string
@@ -965,7 +978,7 @@ token_count(const std::string_view text, const std::string_view token)
 inline void
 verify(const std::string& generated,
        const generation::projection_context& context,
-       const product_kind product, const profile& config)
+       const product_kind product, const profile& config, const std::size_t visible)
 {
   orbiting_require(generated.find(generation::view_box_fragment(context))
                       != std::string::npos,
@@ -997,8 +1010,8 @@ verify(const std::string& generated,
                          + config.nasa_reference.filename().string() + "\"")
                           != std::string::npos,
                    "generated Orbital Technosphere SVG is missing metadata");
-  orbiting_require(token_count(generated, "data-norad-id=") > 100,
-                   "generated Orbital Technosphere SVG has too few objects");
+  orbiting_require(token_count(generated, "data-object-kind=\"locpoint\"") == visible,
+                   "orbital marker count differs from the visible population");
   if (std::any_of(config.groups.begin(), config.groups.end(),
       [](const group_configuration& group) { return group.constellation.has_value(); }))
     {
@@ -1060,8 +1073,8 @@ run(const int argc, char** argv)
   const profile config = load_profile(std::filesystem::absolute(argv[3]));
   const std::string basename = output_basename(product, spec);
   const generation::projection_context context(spec, basename);
-  generate(spec, product, config);
-  verify(read_generated(basename), context, product, config);
+  const auto visible = generate(spec, product, config);
+  verify(read_generated(basename), context, product, config, visible);
   return 0;
 }
 

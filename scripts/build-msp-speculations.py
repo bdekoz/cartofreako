@@ -227,13 +227,15 @@ def apply_variant(root, recipe, subject, kind):
     for marker in root.xpath('//*[@data-display-group="starlink" and @data-marker-shape]'):
         scale_sunburst(marker, factor)
     global_plate = subject.endswith("global")
+    starlink = root.find(f".//{{{NS}}}g[@id='starlink']")
     if global_plate and kind == "map":
         if "global_track_width_scale" in variant:
             tracks = root.xpath('//*[@id="representative-ground-tracks"]')[0]
             for path in tracks:
                 if E.QName(path).localname == "path":
                     set_style(path, stroke_width=float(style(path)["stroke-width"])*variant["global_track_width_scale"])
-        starlink = root.xpath('//*[@id="starlink"]')[0]
+        if starlink is None:
+            return {}
         for suffix in ("name", "id"):
             layer = starlink.find(f"{{{NS}}}g[@id='starlink-{suffix}']")
             layer.set("data-font-size-pt", str(variant["global_starlink_font_size_pt"]))
@@ -248,8 +250,7 @@ def apply_variant(root, recipe, subject, kind):
         land = parent.find(f"{{{NS}}}g[@id='terrestrial-land']")
         assert land is not None
         parent.insert(parent.index(land)+1, starlink)
-    elif kind == "map" and variant.get("observer_starlink_names"):
-        starlink = root.xpath('//*[@id="starlink"]')[0]
+    elif kind == "map" and variant.get("observer_starlink_names") and starlink is not None:
         names = starlink.find(f"{{{NS}}}g[@id='starlink-name']")
         size = variant["observer_starlink_font_size_pt"]
         set_style(names, display="inline")
