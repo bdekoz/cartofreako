@@ -3747,7 +3747,18 @@ PUBLICATION_IZZI ?= ../izzi
 PUBLICATION_OUTPUT ?= output/atlas-optional-v3
 PUBLICATION_LANDSCAPE_OUTPUT ?= output/atlas-optional-v3-landscape
 PUBLICATION_SPREAD_OUTPUT ?= output/atlas-optional-v4-spread
+PUBLICATION_VJULIA_A5_OUTPUT ?= output/starlink-star-light-v5.8-vjulia-a5
 PUBLICATION_EPUBCHECK ?= build/pod-tools/epubcheck-5.4.0/epubcheck.jar
+.PHONY: publication-vjulia-a5 publication-vjulia-a5-svg check-publication-vjulia-a5
+publication-vjulia-a5:
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-vjulia-a5.py --izzi "$(PUBLICATION_IZZI)" --output "$(PUBLICATION_VJULIA_A5_OUTPUT)"
+
+publication-vjulia-a5-svg:
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-vjulia-a5.py --svg-pages --izzi "$(PUBLICATION_IZZI)" --output "$(PUBLICATION_VJULIA_A5_OUTPUT)"
+
+check-publication-vjulia-a5:
+	PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-vjulia-a5.py --check --izzi "$(PUBLICATION_IZZI)" --output "$(PUBLICATION_VJULIA_A5_OUTPUT)"
+
 .PHONY: publication-editions check-publication-editions publication-editions-landscape check-publication-editions-landscape
 publication-editions:
 	PYTHONDONTWRITEBYTECODE=1 python3 scripts/build-publication-editions.py --izzi "$(PUBLICATION_IZZI)" --output "$(PUBLICATION_OUTPUT)" --epubcheck "$(PUBLICATION_EPUBCHECK)" --resume

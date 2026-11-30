@@ -1,0 +1,591 @@
+{
+  "pdf": "vjulia-starlink-star-light-v5.8-a5.pdf",
+  "pdf_sha256": "c9f845915d7ff822d642e4c470a3e4b497d416215841a8b1994c446a4e80dcce",
+  "archive": "vjulia-starlink-star-light-v5.8-a5-svg-pages.zip",
+  "archive_sha256": "05cfe86342123a1a28cc8f9215d32e5246098dfaa1342708416e4cbe13e2bd9e",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.svg",
+      "sha256": "19ab64580be177bf06ed4f3c9d2ef573366e56d2141416e4e3bacacc474cc96a",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 2,
+      "file": "page-02.svg",
+      "sha256": "1975b204c196d7e68c61d6227732327e485af11ac90e2a634d816a9c87523351",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 3,
+      "file": "page-03.svg",
+      "sha256": "fa68d3f8cbad07bfe73cced148e1a6a0946e10da95588705e1ea86d99f2b7531",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 4,
+      "file": "page-04.svg",
+      "sha256": "4cc59706ee249fe8b14a692d414ebdfcb933b1699b66829c72a6e672a3273f76",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 5,
+      "file": "page-05.svg",
+      "sha256": "88fdc42f0c53576e09de633b43e607d61c0e0d47576c597067839dcfd9827258",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 6,
+      "file": "page-06.svg",
+      "sha256": "902ac17677227ddabeb918d39daf4e63bdf49bc5a1c3f2c418b5aea4709a7cd4",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 7,
+      "file": "page-07.svg",
+      "sha256": "d7722e2e7ac7c2b258950066d12f9eab15c48580fce19aaae1a562ede4ed8751",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 8,
+      "file": "page-08.svg",
+      "sha256": "c2bf68595e9fdf1e80edea6a7e1188748bd3e837db222b6333ff6397b52d6696",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 9,
+      "file": "page-09.svg",
+      "sha256": "f82f86370c37ee1467307f13c81a4e22fad915a8f02ff9579473279e4f3bedfc",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 10,
+      "file": "page-10.svg",
+      "sha256": "52699f8281d398c3e6cd41a8d0bcb071e9caa8c76efe97737be965388d3530b9",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 11,
+      "file": "page-11.svg",
+      "sha256": "2037fd00407d438f61b4bc819b43f35a8384cf71b72cae82dd80eb78c5a1289a",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 12,
+      "file": "page-12.svg",
+      "sha256": "197e91d78d9de259b308e7702f990b53c5d236de86d214c8bfa597cd58919fe6",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 13,
+      "file": "page-13.svg",
+      "sha256": "776abff16beb10ced494238c3c18a4cf05a89bd50bb6d1748a204bd238d3668d",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 14,
+      "file": "page-14.svg",
+      "sha256": "03de4c0be8705d2a32c2368c712d226e41404ff7ccf467988c901e4061968df7",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 15,
+      "file": "page-15.svg",
+      "sha256": "e54ff9af5741fd732f78df9922501d7ec091b067d20fdd69f6b0c76c87a1eb47",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 16,
+      "file": "page-16.svg",
+      "sha256": "1cc6c0d50ad25c1d015705e29e4adb7aec48bd05f23f8b9d1732f63734c9074b",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 17,
+      "file": "page-17.svg",
+      "sha256": "1f6f40e16ab70e7aa82a3b0374cff09955178a4b90e8db8a53a4fc46aed0f700",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 18,
+      "file": "page-18.svg",
+      "sha256": "d7e0a128eda2dd021cf53d53a51127047601121b61326f0723c964c213ec2ada",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 19,
+      "file": "page-19.svg",
+      "sha256": "f744cd881b787599896f7d21b4c234fdc82f1e0bb86053d31d1dcdcbc8675b88",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 20,
+      "file": "page-20.svg",
+      "sha256": "85c65ef7cca9a56dc868e27240f47de80d85066d8af4dafccc9673209e977396",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 21,
+      "file": "page-21.svg",
+      "sha256": "79e7e5331407eeac616891d81c541297b2f65873eb48a9bbfe69c7ec537c4000",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 22,
+      "file": "page-22.svg",
+      "sha256": "874e7562c3c625bcfa8a856c80bcf451da716191435228619ac90b17f23bca07",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 23,
+      "file": "page-23.svg",
+      "sha256": "d8a8b12d3c093ca8be91b23880d0fccae0cd685cb313e1269a9bf9d35ae8f8d9",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 24,
+      "file": "page-24.svg",
+      "sha256": "1cfea984b5e0fae9a9a799ebbc966e87e3f24542b9cbff753a74bbbcbb232364",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 25,
+      "file": "page-25.svg",
+      "sha256": "dee18df23678b8bd45b847309b9629e6786b1e3c46fe991dbc12d1f8c56d0c12",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 26,
+      "file": "page-26.svg",
+      "sha256": "9006f647d4ca89f6aea4b79104710ca89460e85d4746a5410d38baadf29f1354",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 27,
+      "file": "page-27.svg",
+      "sha256": "a1e56093de817da757437fe2ae5855d5f8a443d0914fe0d4984eaf05b9600fcd",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 28,
+      "file": "page-28.svg",
+      "sha256": "e2e8a6845ce0b48917872d5c953d3e4f73015a1b41bd6be4daf879f915b17a36",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 29,
+      "file": "page-29.svg",
+      "sha256": "0606e2ab5d1984073edf406be3eafde00585eaa5a5dc2c537dce681c1a42dd6d",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 30,
+      "file": "page-30.svg",
+      "sha256": "664fec8b3f58f7ac495479545573e4242fd7b351c881ea56ccab663a07ca0b0a",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 31,
+      "file": "page-31.svg",
+      "sha256": "c2a3ed53e5a902882588240cda40c8840f3ecef841496e296ffe32ca11565c71",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 32,
+      "file": "page-32.svg",
+      "sha256": "efedfa0c4341bfb7f696650bd65e970ec5955a394658de788b96b0cb5102b3b5",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 33,
+      "file": "page-33.svg",
+      "sha256": "723036e98a7371da321390a6e86f73c477def336719361e84ab12b633811d408",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 34,
+      "file": "page-34.svg",
+      "sha256": "cd2970e8a2b3ffb33571c5fdc92c4d6e7497c8db95fc7530b7adc5a6b6d178b3",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 35,
+      "file": "page-35.svg",
+      "sha256": "87042496e218d13df7b879c101e06b71e176ddda3869768298c8210ba185fe0a",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 36,
+      "file": "page-36.svg",
+      "sha256": "a94ed49c7cb2041f1b426afe0c0586f3b4fe70b80aa1e02d14af69e00df665bb",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 37,
+      "file": "page-37.svg",
+      "sha256": "229c9e3503ddbd429beac76b77bbf5843368fed26ba3bd9534d4f9c372698640",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 38,
+      "file": "page-38.svg",
+      "sha256": "3ea982c0dd36079c029dab79e39afac60dc64e91e5723c1e1745b2010d5c440a",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 39,
+      "file": "page-39.svg",
+      "sha256": "0b86a2d3fdfb5ad947a772d16466cc5002afd8001bc0eb8ddb89776d6a31c240",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 40,
+      "file": "page-40.svg",
+      "sha256": "86904d039620bdd59afe56b39a4a6d1c915f1d1cd4f238740e9d76a4c85a19d7",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 41,
+      "file": "page-41.svg",
+      "sha256": "375f42c6645dd5f63de0fec10fc349b6ffbccb603bdb6bdb1250d10b1afdbc9d",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 42,
+      "file": "page-42.svg",
+      "sha256": "bbb979a3375c0dac88f987e553f6bc0e2f5b63fbe41c1183e1fe7bda7ed96566",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 43,
+      "file": "page-43.svg",
+      "sha256": "92b53f72e155f7a4fd8deaa8c042d80090e82ad8bec628c768c66cbcf730282d",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 44,
+      "file": "page-44.svg",
+      "sha256": "ee210fa78e255b2c6f0c5004a746aecce7930cb07de9bdb7c337f04193841d6e",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 45,
+      "file": "page-45.svg",
+      "sha256": "6cfe8768ebb9dfba03fa8e75622a369c8e34878bb39f13b17339fe5ca473536c",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 46,
+      "file": "page-46.svg",
+      "sha256": "44623e4d5539c06039c785d87e6d7c0e95b29db069970d1d316df468487d6e54",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 47,
+      "file": "page-47.svg",
+      "sha256": "9bff67b74ee46ae3f377c2dc914fe0e5e748e78daf448030e8c593a20601cdd1",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 48,
+      "file": "page-48.svg",
+      "sha256": "b1179d0a0889cf47996d78028b4737523c753e5ed99bce4f434e8504ebcded4b",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 49,
+      "file": "page-49.svg",
+      "sha256": "687699936ef273c801646991f0c669595aa835009986fbaef1167c48feb5d6ce",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 50,
+      "file": "page-50.svg",
+      "sha256": "76c75d9719f1bf885aa964f337b861ae690474d9eb5563efcdccac87da15be09",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 51,
+      "file": "page-51.svg",
+      "sha256": "40c318e1d2d2c717f22e96b04b7b21e2cc33e81ae006ba144f2066d633d43624",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    },
+    {
+      "page": 52,
+      "file": "page-52.svg",
+      "sha256": "1fe94b34a949bfda80f416bae97026a606e07ed4f7bec70e2a8508dfb638ea25",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ]
+    },
+    {
+      "page": 53,
+      "file": "page-53.svg",
+      "sha256": "c1b938ca5436b7a86984e0f6145d8132af7baf77086f23648da16f09cb5ff176",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ]
+    }
+  ]
+}

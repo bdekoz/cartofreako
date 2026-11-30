@@ -155,6 +155,8 @@ __pycache__/
 /assets.static/*
 !/assets.static/observation-v5/
 /output/starlink-star-light-v5/
+/output/.publication-locks/
+/output/.vjulia-a5-*/
 !/assets.static/network-groundstations/
 /assets.static/network-groundstations/*
 !/assets.static/network-groundstations/starlink-global-gateways-pops.20261103.kml
