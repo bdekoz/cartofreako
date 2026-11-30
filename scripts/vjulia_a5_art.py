@@ -31,10 +31,15 @@ ROW_OVERLAP = 2 * PANEL_H - MAP_H
 PANELS = [(c * (PANEL_W - COLUMN_OVERLAP), r * (PANEL_H - ROW_OVERLAP))
           for c in range(3) for r in range(2)]
 LETTERS = 'ABCDEF'
-CELL_W, CELL_H = 7.2, 5.6
+LOCATOR_SCALE = .75
+LOCATOR_TYPE_PT = 5
+CELL_W, CELL_H = 7.2 * LOCATOR_SCALE, 5.6 * LOCATOR_SCALE
 GRID_X = PANEL_W - 3*CELL_W
 PANEL_RED = (0, 1, .9, .12)
 DEBRIS_SCALE = 3.0
+KEY_ICON_PT = 8.0
+KEY_SLOT_PT = 16.0
+KEY_X_OUTLINE_PT = .25
 STARLINK_ID_PT = 5
 WINE, AMBER = '#240413', '#fcc553'
 CATALOGUED_BLUE = '#a6dcff'
@@ -210,7 +215,7 @@ def opaque_style(value, ground):
     return ';'.join(f'{k}:{v}' for k, v in style.items())
 
 
-def geometry_pdf(root, prefix, ground):
+def geometry_pdf(root, prefix, ground, separate_map=False):
     """Typeset book lettering separately. Keep every visible vector path and clip."""
     for node in root.xpath('//*[local-name()="text" or local-name()="metadata" or '
                            'local-name()="title" or local-name()="desc" or @style="display:none"]'):
@@ -218,15 +223,89 @@ def geometry_pdf(root, prefix, ground):
     for node in root.iter():
         if node.get('style'):
             node.set('style', opaque_style(node.attrib['style'], ground))
-        for key in tuple(node.attrib):
-            if key.startswith('data-'):
-                del node.attrib[key]
+    if separate_map:
+        from vjulia_a5_layers import map_separations
+        return {layer: export_geometry(root, prefix.with_name(prefix.name + '-' + layer))
+                for layer in map_separations(root)}
+    return export_geometry(root, prefix)
+
+
+def export_geometry(root, prefix):
     source = prefix.with_suffix('.svg')
     root.getroottree().write(str(source), encoding='utf-8', xml_declaration=True)
     dest = prefix.with_suffix('.pdf')
     subprocess.run(['inkscape', str(source), '--export-type=pdf', '--export-area-page',
                     '--export-filename=' + str(dest)], check=True, capture_output=True)
     return dest
+
+
+def svg_bounds(path, id_prefix):
+    result = subprocess.run(['inkscape',str(path),'--query-all'],capture_output=True,text=True,check=True)
+    bounds = {}
+    for line in result.stdout.splitlines():
+        ident, *values = line.split(',')
+        if ident.startswith(id_prefix):
+            bounds[ident] = tuple(map(float,values))
+    return bounds
+
+
+def symbol_key_pdf(source, keys, prefix):
+    """Put the legend's bare symbols in equally sized slots, one SVG unit per print point."""
+    root = E.parse(str(source)).getroot()
+    rows = root.xpath('./*[starts-with(@id,"key-")]')
+    for child in list(root):
+        if child not in rows:
+            root.remove(child)
+    height = len(rows)*KEY_SLOT_PT
+    root.set('viewBox', f'0 0 {KEY_SLOT_PT:g} {height:g}')
+    root.set('width', f'{KEY_SLOT_PT:g}px')
+    root.set('height', f'{height:g}px')
+    pale_edges = set()
+    for row,key in zip(rows,keys,strict=True):
+        label = key['label'].rsplit(' / ',1)[0]
+        sample, = row
+        if label == 'Catalogued objects':
+            catalogued_triangle(sample, key=True)
+        elif label == 'Debris':
+            # A single silhouette keeps the hairline on the perimeter, including
+            # the four inside corners. There is no diagonal seam across the fill.
+            half = (KEY_ICON_PT-KEY_X_OUTLINE_PT)/2
+            arm = .4*half
+            outline = [(0,-arm),(half-arm,-half),(half,-half+arm),(arm,0),
+                       (half,half-arm),(half-arm,half),(0,arm),(-half+arm,half),
+                       (-half,half-arm),(-arm,0),(-half,-half+arm),(-half+arm,-half)]
+            sample.set('d', 'M '+' L '.join(f'{x:g} {y:g}' for x,y in outline)+' Z')
+            sample.set('style',f'fill:#ffffff;stroke:#000000;stroke-width:{KEY_X_OUTLINE_PT};stroke-linejoin:round')
+            row.set('transform',f'translate({KEY_SLOT_PT/2:g} {KEY_SLOT_PT/2:g})')
+        style = opaque_style(sample.attrib['style'], AMBER)
+        sample.set('style', style)
+        if E.QName(sample).localname == 'circle':
+            paint = dict(item.split(':',1) for item in style.split(';'))
+            edge = paint['fill'] if paint['stroke']=='none' else paint['stroke']
+            if min(ImageColor.getrgb(edge)) >= 235:
+                pale_edges.add(row.attrib['id'])
+
+    # Query visual bounds after resolving transparent paint. This includes the
+    # original ring widths and triangle joins, which vary between source symbols.
+    measure = prefix.with_name(prefix.name+'-bounds.svg')
+    root.getroottree().write(str(measure),encoding='utf-8')
+    bounds = svg_bounds(measure, 'key-')
+    for i,row in enumerate(rows):
+        x,y,w,h = bounds[row.attrib['id']]
+        scale = KEY_ICON_PT / max(w,h)
+        cx, cy = KEY_SLOT_PT/2, (i+.5)*KEY_SLOT_PT
+        row.set('transform',f'translate({cx:g} {cy:g}) '
+                f'scale({scale:.12g}) translate({-x-w/2:.12g} {-y-h/2:.12g}) {row.attrib["transform"]}')
+        if row.attrib['id'] in pale_edges:
+            # Make a white rim or nearly white disc visible on bare paper
+            # without changing its ink or its final eight-point diameter.
+            rim = E.Element(f'{{{E.QName(root).namespace}}}circle',cx=str(cx),cy=str(cy),
+                            r=str((KEY_ICON_PT-.25)/2),fill='none',stroke='#767676')
+            rim.set('stroke-width','.25')
+            row.addnext(rim)
+    root.set('width', f'{KEY_SLOT_PT:g}pt')
+    root.set('height', f'{height:g}pt')
+    return export_geometry(root, prefix)
 
 
 class ProcessInk:
@@ -301,40 +380,23 @@ def source_chapter(directory, manifest, plate, first, work):
     debris = root.xpath('//*[@data-object-kind="locpoint" and @data-display-group="objects-debris" '
                         'and @data-marker-shape="x"]')
     cross_paths = Counter(n.attrib['d'] for n in debris)
-    halos = [n for n in root.xpath('//*[@id="msp-debris-contrast"]/*[local-name()="path"]')
-             if n.attrib['d'] in cross_paths]
+    halos = []
+    for node in root.xpath('//*[@id="msp-debris-contrast"]/*[local-name()="path"]'):
+        if node.attrib['d'] in cross_paths:
+            halos.append(node)
+        else:
+            # The upstream presentation also copied its legend sample into this
+            # group. Only actual plotted debris belongs on a cartographic plate.
+            node.getparent().remove(node)
     if (len(debris) != groups.get('objects-debris',0) or
             Counter(n.attrib['d'] for n in halos) != cross_paths):
         raise ValueError('Debris X marks and their contrast strokes differ from the population')
     for marker in debris + halos:
         enlarge_debris_cross(marker)
     slug = manifest['phase'] + '-' + plate.lower()
-    art = geometry_pdf(root, work / (slug + '-map'), WINE)
+    art = geometry_pdf(root, work / (slug + '-map'), WINE, separate_map=True)
     _, _, sections, _ = LEGENDS.legend_content(key_svg, 'key')
-    key_root = E.parse(str(key_svg)).getroot()
-    if catalogued:
-        sample, = key_root.xpath('/*/*[starts-with(@id,"key-") and '
-                                 'starts-with(normalize-space(following-sibling::*[1]),"Catalogued objects /")]/*')
-        catalogued_triangle(sample, key=True)
-    if debris:
-        sample, = key_root.xpath('/*/*[starts-with(@id,"key-") and '
-                                 'starts-with(normalize-space(following-sibling::*[1]),"Debris /")]/*')
-        enlarge_debris_cross(sample)
-        # The book supplies each swatch's ground so the white X can be read on wine.
-        paper, = key_root.xpath('//*[@id="sheet-paper"]')
-        key_root.remove(paper)
-        # The A3 symbols are closely spaced. Give the enlarged X and its
-        # neighbors separate source crops before placing their book-size swatches.
-        key_height = float(key_root.attrib['viewBox'].split()[3])
-        rows = key_root.xpath('./*[starts-with(@id,"key-")]')
-        for i, (row, item) in enumerate(zip(rows, sections[0]['keys'], strict=True)):
-            shift = .36 * i
-            row.set('transform', f"translate(0 {shift}) {row.attrib['transform']}")
-            crop = item['image']['crop']
-            crop[1] += shift / key_height
-            if crop[1] + crop[3] > 1:
-                raise ValueError('Orbital symbol key exceeds the source sheet')
-    key = geometry_pdf(key_root, work / (slug + '-key'), AMBER)
+    key = symbol_key_pdf(key_svg, sections[0]['keys'], work / (slug + '-key'))
     return dict(plate=plate, phase=manifest['phase'], year=manifest['event']['utc'][:4],
                 event=manifest['event'], science=record['science'], first=first, labels=labels,
                 groups=groups, ids=ids, starlink=starlink, observer_debris=observer_debris,

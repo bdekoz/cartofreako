@@ -3747,7 +3747,7 @@ PUBLICATION_IZZI ?= ../izzi
 PUBLICATION_OUTPUT ?= output/atlas-optional-v3
 PUBLICATION_LANDSCAPE_OUTPUT ?= output/atlas-optional-v3-landscape
 PUBLICATION_SPREAD_OUTPUT ?= output/atlas-optional-v4-spread
-PUBLICATION_VJULIA_A5_OUTPUT ?= output/starlink-star-light-v5.8-vjulia-a5
+PUBLICATION_VJULIA_A5_OUTPUT ?= output/starlink-star-light-v5.9-vjulia-a5
 PUBLICATION_EPUBCHECK ?= build/pod-tools/epubcheck-5.4.0/epubcheck.jar
 .PHONY: publication-vjulia-a5 publication-vjulia-a5-svg check-publication-vjulia-a5
 publication-vjulia-a5:

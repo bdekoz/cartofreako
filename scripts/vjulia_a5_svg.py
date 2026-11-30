@@ -1,4 +1,5 @@
 """Export the approved Brooklyn PDF as self-contained, full-bleed SVG pages."""
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -10,7 +11,8 @@ from lxml import etree as E
 
 from dataset import digest
 from observation import publish_directory
-from vjulia_a5_art import Q
+from vjulia_a5_art import Q, svg_bounds
+import vjulia_a5_layers as layers
 
 
 SVG = '{http://www.w3.org/2000/svg}'
@@ -37,12 +39,15 @@ def check_page(path, media, urls):
     if (root.tag!=SVG+'svg' or view!=(0,0,width,height) or root.get('width')!=f'{width:g}pt'
             or root.get('height')!=f'{height:g}pt'):
         raise ValueError(f'Full PDF media size differs in {path.name}')
-    paper = root.find(f'{SVG}rect[@id="paper"]')
+    paper = root.find(f'.//{SVG}rect[@id="paper"]')
     if (paper is None or (paper.get('width'),paper.get('height'),paper.get('fill'))!=('100%','100%','#ffffff')
             or root.find('.//'+SVG+'path') is None or
             root.xpath('//*[local-name()="image" or local-name()="foreignObject" or local-name()="text"]')):
         raise ValueError(f'Expected paper and outlined vector artwork in {path.name}')
-    ids = set(root.xpath('//@id'))
+    identifiers = root.xpath('//@id')
+    ids = set(identifiers)
+    if len(ids)!=len(identifiers):
+        raise ValueError(f'Duplicate glyph, clip or layer IDs in {path.name}')
     for node in root.findall('.//'+SVG+'use'):
         ref = node.get(HREF,'')
         if not ref.startswith('#') or ref[1:] not in ids:
@@ -52,6 +57,36 @@ def check_page(path, media, urls):
             raise ValueError(f'Missing clip {clip} in {path.name}')
     if {link.get(HREF) for link in root.iter(SVG+'a')}!=set(urls):
         raise ValueError(f'Link destinations differ in {path.name}')
+    return root
+
+
+def check_key_ink(root):
+    """Measure the visible icon in each real SVG layer, independently of its label."""
+    proof = deepcopy(root)
+    keys = []
+    for node in list(proof):
+        if node.tag==SVG+'defs':
+            continue
+        ident = node.get('id','')
+        if not ident.startswith('layer-key-'):
+            proof.remove(node)
+            continue
+        keys.append(ident)
+        for use in list(node.iter(SVG+'use')):
+            use.getparent().remove(use)
+        if ident=='layer-key-debris':
+            x = node.xpath('.//*[@fill="#ffffff" and @stroke="#000000" and @stroke-width="0.25"]')
+            if len(x)!=1 or x[0].get('d','').count('L')!=11 or 'Z' not in x[0].get('d',''):
+                raise ValueError('Incorrect filled and outlined debris icon in SVG')
+    _,_,width,height = root.get('viewBox').split()
+    proof.set('width',width+'px')
+    proof.set('height',height+'px')
+    with tempfile.TemporaryDirectory(prefix='vjulia-key-check-') as temp:
+        path = Path(temp)/'key.svg'
+        proof.getroottree().write(str(path),encoding='utf-8')
+        boxes = svg_bounds(path,'layer-key-')
+    if not keys or set(boxes)!=set(keys) or any(abs(max(w,h)-8)>.035 for _,_,w,h in boxes.values()):
+        raise ValueError(f'Expected eight-point legend symbols on bare paper, found {boxes}')
 
 
 def check_bundle(folder, pdf, receipt):
@@ -75,7 +110,28 @@ def check_bundle(folder, pdf, receipt):
             if list(map(float,page.trimbox))!=record['pdf_trim_box_pt']:
                 raise ValueError(f'PDF trim box differs for {name}')
             urls = receipt.get('coda_urls',{}).values() if kind['kind']=='coda' else ()
-            check_page(path,media,urls)
+            root = check_page(path,media,urls)
+            if receipt['edition']=='v5.9':
+                groups = root.findall(SVG+'g')
+                actual = [g.get('id','').removeprefix('layer-') for g in groups]
+                if (actual!=record['layers'] or not actual or actual[0]!='background' or
+                    len(actual)!=len(set(actual)) or any(g.get(layers.MODE)!='layer' or
+                    g.get(layers.LABEL)!=layers.layer_name(key) for g,key in zip(groups,actual)) or
+                    any(e.tag not in {SVG+t for t in ('title','desc','defs','g')} for e in root)):
+                    raise ValueError(f'Incorrect SVG layers on {name}')
+                if kind['kind'] in ('map','reading guide'):
+                    if 'locator' not in actual or not any(key.startswith('sky-') or key=='objects-debris' for key in actual):
+                        raise ValueError(f'Missing map or locator layers on {name}')
+                    locator = groups[actual.index('locator')]
+                    expected_runs = 8 if kind['kind']=='map' else 24
+                    if len(locator.xpath('.//*[@fill="#767676"]'))!=expected_runs:
+                        raise ValueError(f'Incorrect number of WCAG gray locator labels in {name}')
+                    if kind['kind']=='map':
+                        categories = {key.decode() for key in layers.plate_layers(page.Resources.XObject['/Map'])}
+                        if set(actual) - categories - {'starlink-ids','map-labels','locator'}:
+                            raise ValueError(f'Unrecognized map legend category on {name}')
+                elif kind['kind']=='index' and 'legend_symbols' in receipt:
+                    check_key_ink(root)
     return dict(pages=len(names),archive=archive.name,pdf_sha256=source_hash)
 
 
@@ -96,19 +152,25 @@ def export_pages(edition, receipt):
                 path = stage/f'page-{n:02d}.svg'
                 # Disabling centering and shrinking retains the fractional A5 dimensions
                 # and keeps the outermost map ink registered to the actual media edges.
-                subprocess.run(['pdftocairo','-svg','-origpagesizes','-noshrink','-nocenter','-nocrop',
-                                '-f',str(n),'-l',str(n),str(pdf),str(path)],check=True)
-                tree = E.parse(str(path))
-                root = tree.getroot()
+                if receipt['edition']=='v5.9':
+                    root, names = layers.svg_page(source,page,Path(tmp))
+                    tree = root.getroottree()
+                else:
+                    subprocess.run(['pdftocairo','-svg','-origpagesizes','-noshrink','-nocenter','-nocrop',
+                                    '-f',str(n),'-l',str(n),str(pdf),str(path)],check=True)
+                    tree = E.parse(str(path))
+                    root = tree.getroot()
                 title = E.Element(SVG+'title')
                 title.text = f"{receipt['title']} · Page {n} · {kind['kind']}"
                 desc = E.Element(SVG+'desc')
                 desc.text = ' '.join(content.split())
                 root.insert(0,title)
                 root.insert(1,desc)
-                root.insert(2,E.Element(SVG+'rect',id='paper',width='100%',height='100%',fill='#ffffff'))
+                if receipt['edition']!='v5.9':
+                    root.insert(2,E.Element(SVG+'rect',id='paper',width='100%',height='100%',fill='#ffffff'))
                 if kind['kind']=='coda':
-                    coda_links(root,pdf,n,receipt['coda_urls'])
+                    parent = root.find(f'{SVG}g[@id="layer-references"]') if receipt['edition']=='v5.9' else root
+                    coda_links(parent,pdf,n,receipt['coda_urls'])
                 tree.write(str(path),encoding='UTF-8',xml_declaration=True)
                 entry = ZipInfo(path.name)
                 entry.create_system = 3
@@ -116,6 +178,8 @@ def export_pages(edition, receipt):
                 packed.writestr(entry,path.read_bytes(),compress_type=ZIP_DEFLATED)
                 pages.append(dict(page=n,file=path.name,sha256=digest(path),
                                   pdf_trim_box_pt=list(map(float,page.trimbox))))
+                if receipt['edition']=='v5.9':
+                    pages[-1]['layers'] = names
         manifest = dict(pdf=pdf.name,pdf_sha256=receipt['sha256'],archive=archive.name,
                         archive_sha256=digest(archive),pages=pages)
         (stage/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')

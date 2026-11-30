@@ -20,6 +20,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 import vjulia_a5_art as art
+import vjulia_a5_layers as layers
 import vjulia_a5_svg as svg_pages
 from dataset import digest, lock
 from observation import publish_directory
@@ -27,24 +28,23 @@ from observation import publish_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'output/starlink-star-light-v5/vjulia'
-EDITION = 'v5.8'
+EDITION = 'v5.9'
 DEFAULT_OUTPUT = ROOT / f'output/starlink-star-light-{EDITION}-vjulia-a5'
 BOOK = f'vjulia-starlink-star-light-{EDITION}-a5.pdf'
 PROFILE = art.PRINT_PROFILE
 W, H = art.TRIM_W, art.TRIM_H
 FACE, BOLD, ITALIC = 'Atkinson', 'Atkinson Bold', 'Atkinson Italic'
-PANEL_FACE, PANEL_EMPHASIS = 'Noto Serif Italic', 'Noto Serif SemiBold Italic'
+PANEL_FACE = 'Atkinson Hyperlegible Next ExtraLight Italic'
 ID_OUTLINE_PT = .5
 FONT_FILES = {face: ROOT / 'assets/fonts/atkinson-hyperlegible' / f'AtkinsonHyperlegible-{style}.ttf'
               for face,style in ((FACE,'Regular'),(BOLD,'Bold'),(ITALIC,'Italic'))}
-FONT_FILES.update({face: ROOT / 'assets/fonts/noto-serif' / f'NotoSerif-{style}.ttf'
-                   for face,style in ((PANEL_FACE,'Italic'),(PANEL_EMPHASIS,'SemiBoldItalic'))})
+FONT_FILES[PANEL_FACE] = ROOT / 'assets/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-ExtraLightItalic.ttf'
 BLACK, WHITE = (0, 0, 0, 1), (0, 0, 0, 0)
-PANEL_TEXT = (0, 0, 0, .15)
+PANEL_TEXT = (0, 0, 0, .617)
 GREY, RULE = (0, 0, 0, .72), (0, 0, 0, .25)
 TITLES = {'SLSL1': 'The complete sky', 'SLSL2': 'Above the Brooklyn horizon',
           'SLSL3': 'The global orbital population'}
-TITLE_LINES = ('Star light, Star bright,', 'Starlink I see tonight')
+TITLE_LINES = ('Star light,', 'Star bright,', 'Starlink I', 'see tonight')
 WORK_TITLE = ' '.join(TITLE_LINES)
 TITLE_CREDIT = ('astro and orbital astro chart for Julia Bryan-Wilson prepared '
                 '2026-11-29 SF, CA, USA * Devastation Pacific')
@@ -80,23 +80,24 @@ def rectangle(c, x, y, w, h, color):
 
 
 def locator_captions(ch, panel):
-    """Fit each line to its v5.6 page 9 measure, preserving its 9 pt glyphs."""
+    """Scale the page 9 measures about the lower-right corner."""
     page = ch['first']+panel
     bottom = art.locator_bottom(page)
+    size = art.LOCATOR_TYPE_PT
     lines = [(f'Panel {art.LETTERS[panel]} · {panel+1}/6 · {art.panel_position(panel)}',
-              length('Panel F · 6/6 · Lower right',9,BOLD), PANEL_EMPHASIS, bottom+art.CELL_H+1.55),
+              length('Panel F · 6/6 · Lower right',size,BOLD), bottom+art.CELL_H+1.55*art.LOCATOR_SCALE),
              (f"{ch['plate']} · Brooklyn · 1 Aug {ch['year']} · p. {page}",
-              length('SLSL1 · Brooklyn · 1 Aug 1973 · p. 9',9,FACE), PANEL_FACE, bottom+1.55)]
-    for text, width, face, baseline in lines:
-        tracking = (width-length(text,9,face))*mm/(len(text)-1)
-        yield text, face, art.GRID_X-2-width, baseline, width, tracking
+              length('SLSL1 · Brooklyn · 1 Aug 1973 · p. 9',size,FACE), bottom+1.55*art.LOCATOR_SCALE)]
+    for text, width, baseline in lines:
+        tracking = (width-length(text,size,PANEL_FACE))*mm/(len(text)-1)
+        yield text, art.GRID_X-2*art.LOCATOR_SCALE-width, baseline, width, tracking
 
 
 def locator_obstacles(ch, panel):
     """Reserve the grid and the two lines of type in top-down map coordinates."""
     top = art.PANEL_H-art.locator_bottom(ch['first']+panel)-2*art.CELL_H
     boxes = [(art.GRID_X, top, art.PANEL_W, art.PANEL_H)]
-    for _, _, left, baseline, width, _ in locator_captions(ch, panel):
+    for _, left, baseline, width, _ in locator_captions(ch, panel):
         boxes.append((left-.3, art.PANEL_H-baseline-2.6,
                       left+width+.3, art.PANEL_H-baseline+.8))
     return boxes
@@ -113,7 +114,7 @@ def caption_font(face):
     return OutlineFont(FONT_FILES[face])
 
 
-def outlined_label(c, text, face, left, baseline, size, color, wine, stroke, tracking=0):
+def outlined_label(c, text, face, left, baseline, size, color, edge, stroke, tracking=0, backing=None):
     """Stroke the glyph outlines beneath one searchable line, leaving the map visible between words."""
     font = caption_font(face)
     glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
@@ -121,8 +122,6 @@ def outlined_label(c, text, face, left, baseline, size, color, wine, stroke, tra
     c.saveState()
     c.translate(left*mm,baseline*mm)
     c.scale(scale,scale)
-    c.setStrokeColorCMYK(*wine)
-    c.setLineWidth(stroke/scale)
     c.setLineJoin(1)
     path = c.beginPath()
     pen = CaptionPen(glyphs,path)
@@ -131,6 +130,12 @@ def outlined_label(c, text, face, left, baseline, size, color, wine, stroke, tra
         glyph = glyphs[cmap[ord(ch)]]
         glyph.draw(TransformPen(pen,(1,0,0,1,offset,0)))
         offset += glyph.width + tracking/scale
+    if backing is not None:
+        c.setStrokeColorCMYK(*backing)
+        c.setLineWidth(1.5/scale)
+        c.drawPath(path,stroke=1,fill=0)
+    c.setStrokeColorCMYK(*edge)
+    c.setLineWidth(stroke/scale)
     c.drawPath(path,stroke=1,fill=0)
     c.restoreState()
     c.setFillColorCMYK(*color)
@@ -153,11 +158,31 @@ def draw_locator(c, ch, active, wine, bleed_bottom, bleed_right):
             rectangle(c, x, bleed_bottom, right-x, bottom-bleed_bottom, color)
         c.setFillColorCMYK(*color)
         c.setStrokeColorCMYK(*WHITE)
-        c.setLineWidth(.45)
+        c.setLineWidth(.45*art.LOCATOR_SCALE)
         c.rect(x*mm,y*mm,cell_w*mm,cell_h*mm,stroke=1,fill=1)
-        label(c,x+cell_w/2,y+(cell_h-9/mm)/2+.4,letter,9,PANEL_EMPHASIS,PANEL_TEXT,align='center')
-    for text,face,left,baseline,_,tracking in locator_captions(ch,active):
-        outlined_label(c,text,face,left,baseline,9,PANEL_TEXT,wine,1.8,tracking)
+        locator_label(c, x+cell_w/2, y+(cell_h-art.LOCATOR_TYPE_PT/mm)/2+.3, letter, align='center')
+    for text,left,baseline,_,tracking in locator_captions(ch,active):
+        locator_label(c, left, baseline, text, tracking=tracking, backing=wine)
+
+
+def locator_label(c, x, y, text, align='left', tracking=0, backing=None):
+    width = length(text, art.LOCATOR_TYPE_PT, PANEL_FACE)
+    left = x - {'left':0, 'center':width/2, 'right':width}[align]
+    outlined_label(c, text, PANEL_FACE, left, y, art.LOCATOR_TYPE_PT, PANEL_TEXT, WHITE, .45, tracking, backing)
+
+
+def display_bounds(word):
+    """Return the unscaled ink bounds, including each letter's advance."""
+    font = caption_font(BOLD)
+    pen = 0
+    boxes = []
+    for char in word:
+        name = font.getBestCmap()[ord(char)]
+        glyph = font['glyf'][name]
+        boxes.append((pen+glyph.xMin, glyph.yMin, pen+glyph.xMax, glyph.yMax))
+        pen += font['hmtx'][name][0]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
 
 
 def paragraph(c, x, top, width, text, size=10.5, leading=5.0, color=BLACK):
@@ -328,9 +353,11 @@ class Book:
         if turned:
             self.c.translate(W*mm, 0)
             self.c.rotate(90)
+        layers.mark(self.c, kind.replace(' ', '-'))
         return len(self.pages)
 
     def footer(self, n, name, size=9):
+        layers.mark(self.c, 'folio')
         line(self.c, 17, 22, W-17, 22)
         label(self.c, 17, 16, name, size, color=GREY)
         label(self.c, W-17, 16, str(n), size, BOLD, align='right')
@@ -339,15 +366,19 @@ class Book:
         c = self.c
         self.page('title')
         label(c, 17, H-27, 'CARTOFREAKO', 11, BOLD)
+        layers.mark(c, 'work-title')
         for i, title_line in enumerate(TITLE_LINES):
-            label(c, 17, H-77-i*12, title_line, 28, BOLD, self.wine)
-        label(c, 17, H-115, 'Brooklyn', 21, BOLD)
-        label(c, 17, H-124, '1 August 1973  /  1 August 2026', 12)
+            label(c, 17, H-64-i*20, title_line, 56, BOLD, self.wine)
+        layers.mark(c, 'observation-dates')
+        label(c, 17, H-150, 'Brooklyn', 21, BOLD)
+        label(c, 17, H-159, '1 August 1973  /  1 August 2026', 12)
+        layers.mark(c, 'dedication')
         c.saveState()
         c.translate((W-17)*mm, (H-length(TITLE_CREDIT,9.5,ITALIC))*mm/2)
         c.rotate(90)
         label(c, 0, 0, TITLE_CREDIT, 9.5, ITALIC, GREY)
         c.restoreState()
+        layers.mark(c, 'folio')
         label(c, W-17, 16, '1', 9, BOLD, align='right')
         c.showPage()
 
@@ -358,24 +389,31 @@ class Book:
         label(c, 17, H-62, 'Brooklyn, New York', 14, BOLD)
         label(c, 17, H-70, '40.6501° N   73.94958° W   /   nominal sea level', 10)
         label(c, 17, H-79, '1 August   ·   16:58 EDT   ·   20:58 UTC', 11)
-        line(c, 17, H-88, W-17, H-88)
-        label(c, 17, H-99, 'Contents', 15, BOLD, self.wine)
-        for x, t in [(17,'Map'),(85,'Year'),(110,'Plates'),(130,'Index')]:
-            label(c, x, H-109, t, 9, BOLD, align='right' if x>85 else 'left')
-        short = {'SLSL1':'Complete sky','SLSL2':'Observer sky','SLSL3':'Global orbits'}
-        y = H-119
-        for plate, chapters in groupby(self.chapters, key=lambda ch: ch['plate']):
-            label(c, 17, y, short[plate], 10)
-            for ch in chapters:
-                label(c, 85, y, ch['year'], 10)
-                label(c, 110, y, f"{ch['first']}–{ch['first']+5}", 10, align='right')
-                label(c, 130, y, f"{ch['first']+6}–{ch['first']+7}", 10, align='right')
-                y -= 6.1
-            y -= 4.4
         self.footer(2, 'Brooklyn  /  Observations')
         c.showPage()
-
         self.reading_guide(self.chapters[0])
+
+        n = self.page('contents')
+        label(c, 17, H-25, 'Contents', 23, BOLD, self.wine)
+        for x, t in [(17,'Map'),(69,'Year'),(94,'Opening'),(113,'Plates'),(131,'Index')]:
+            label(c, x, H-48, t, 9, BOLD, align='right' if x>69 else 'left')
+        short = {'SLSL1':'Complete sky','SLSL2':'Observer sky','SLSL3':'Global orbits'}
+        y = H-62
+        for plate, chapters in groupby(self.chapters, key=lambda ch: ch['plate']):
+            layers.mark(c, 'contents-'+plate.lower())
+            label(c, 17, y, short[plate], 10)
+            for ch in chapters:
+                first = ch['first']
+                label(c, 69, y, ch['year'], 10)
+                label(c, 94, y, f'{first-2}–{first-1}', 10, align='right')
+                label(c, 113, y, f'{first}–{first+5}', 10, align='right')
+                label(c, 131, y, f'{first+6}–{first+7}', 10, align='right')
+                y -= 9
+            y -= 8
+        self.footer(n, 'Brooklyn  /  Contents')
+        c.showPage()
+
+        self.archive_notes()
 
     def reading_guide(self, chapter):
         c = self.c
@@ -394,37 +432,75 @@ class Book:
             x = 17+col*(cw+gap)
             y = grid_top-row*(row_h+gap)-row_h
             source = tuple(v*mm/art.SCALE for v in (px,py,art.PANEL_W,art.PANEL_H))
+            layers.mark(c, 'map')
             place_form(c,'GuideMap',source,(x,y+band,cw,image_h),art.HEIGHT*72)
+            layers.mark(c, 'locator')
             rectangle(c,x,y,cw,band,art.PANEL_RED if panel==0 else self.wine)
-            label(c,x+1.3,y+1.4,art.LETTERS[panel],11,BOLD,WHITE)
-            label(c,x+6.5,y+1.4,f'{panel+1}/6',9,BOLD,WHITE)
-            label(c,x+cw-1.3,y+1.4,art.panel_position(panel),9,FACE,WHITE,'right')
+            locator_label(c,x+1.3,y+1.8,art.LETTERS[panel])
+            locator_label(c,x+6.5,y+1.8,f'{panel+1}/6')
+            locator_label(c,x+cw-1.3,y+1.8,art.panel_position(panel),'right')
 
-        # Show the uncut source below the six windows. Each pair of rules
-        # corresponds to the two distinct edges of a shared strip in the book.
+        # On the uncut map, paired vertical rules show the column overlaps.
+        # A single horizontal rule marks the middle of the shared fold.
+        layers.mark(c, 'guide-text')
         label(c,17,86,'Full map',11,BOLD)
         label(c,W-17,86,'Brooklyn sky · 1 August '+chapter['year'],9,align='right')
         scale = width/art.MAP_W
         overview_h, top = art.MAP_H*scale, 82.5
         bottom = top-overview_h
+        layers.mark(c, 'map')
         place_form(c,'GuideMap',(0,0,art.WIDTH*72,art.HEIGHT*72),(17,bottom,width,overview_h),art.HEIGHT*72)
+        layers.mark(c, 'guide-dividers')
         for px in (art.PANELS[2][0],art.PANEL_W,art.PANELS[4][0],art.PANELS[2][0]+art.PANEL_W):
             x = 17+px*scale
             line(c,x,bottom,x,top,WHITE,.35)
-        for py in (art.PANELS[1][1],art.PANEL_H):
-            y = top-py*scale
-            line(c,17,y,W-17,y,WHITE,.35)
+        y = top-art.MAP_H*scale/2
+        line(c,17,y,W-17,y,WHITE,.35)
+        layers.mark(c, 'locator')
         for panel,letter in enumerate(art.LETTERS):
             col,row = divmod(panel,2)
             start_x = 0 if col==0 else art.PANELS[2*(col-1)][0]+art.PANEL_W
             x = 17+start_x*scale+1.3
             y = top-(art.PANEL_H*scale if row else 0)-5.6
             rectangle(c,x,y,5.1,4.6,art.PANEL_RED if panel==0 else self.wine)
-            label(c,x+2.55,y+1.12,letter,9,BOLD,WHITE,'center')
-        paragraph(c,17,bottom-4.1,width,f'Paired lines show the {art.COLUMN_OVERLAP:g} mm overlap between columns '
-                  f'and the {art.ROW_OVERLAP:.1f} mm overlap at the fold.',9,3.9)
+            locator_label(c,x+2.55,y+1.45,letter,'center')
+        layers.mark(c, 'guide-text')
+        paragraph(c,17,bottom-4.1,width,f'Paired vertical lines mark the {art.COLUMN_OVERLAP:g} mm column overlaps. '
+                  'The horizontal line marks the middle of the fold.',9,3.9)
         self.footer(3, 'Brooklyn  /  Reading guide')
         c.showPage()
+
+    def opening(self, ch):
+        """Set a facing title and date in the reversed map palette."""
+        c = self.c
+        lines = {'SLSL1':('The complete','sky'), 'SLSL2':('Above the','Brooklyn','horizon'),
+                 'SLSL3':('The global','orbital','population')}[ch['plate']]
+        margin = 12
+        usable = W - 2*margin
+        for kind in ('map title', 'observation date'):
+            n = self.page(kind, ch)
+            tx,ty = art.trim_origin(n)
+            layers.mark(c, 'background')
+            rectangle(c,-tx,-ty,W+art.BLEED,H+2*art.BLEED,self.amber)
+            layers.mark(c,kind.replace(' ','-'))
+            if kind == 'map title':
+                size = min(54, usable/max(length(s,1,BOLD) for s in lines))
+                leading = size*1.10/mm
+                baseline = H/2 + (len(lines)-1)*leading/2 - size*.32/mm
+                for i,word in enumerate(lines):
+                    label(c,margin,baseline-i*leading,word,size,BOLD,self.wine)
+            else:
+                em = caption_font(BOLD)['head'].unitsPerEm
+                bottom = margin
+                draws = []
+                for word in (ch['year'],'August','1'):
+                    l,b,r,t = display_bounds(word)
+                    scale = min(usable/(r-l),(H-margin-bottom)/(t-b))
+                    draws.append((margin-l*scale, bottom-b*scale, word, scale*em*mm))
+                    bottom += (t-b)*scale+9
+                for x,y,word,size in reversed(draws):
+                    label(c,x,y,word,size,BOLD,self.wine)
+            c.showPage()
 
     def map_page(self, ch, panel):
         c = self.c
@@ -437,15 +513,19 @@ class Book:
         dest = (-bleed, top_extra-bleed, w+2*bleed, h+bleed)
         # Extend the plate's own paper beyond the outside edge of the master.
         # Interior cuts carry the actual neighboring vector geometry into bleed.
+        layers.mark(c, 'background')
         rectangle(c,*dest,self.wine)
         source_box = tuple(v*mm/art.SCALE for v in (px-bleed,py-top_extra,dest[2],dest[3]))
+        layers.mark(c, 'map')
         place_form(c,'Map',source_box,dest,art.HEIGHT*72)
+        layers.mark(c, 'starlink-ids')
         for item in ch['starlink_labels']:
             if item['panel']==panel:
                 number = item['norad']
                 left = item['anchor'][0]-length(number,art.STARLINK_ID_PT)/2
                 outlined_label(c,number,FACE,left,h-item['baseline'],art.STARLINK_ID_PT,
                                self.amber,self.wine,ID_OUTLINE_PT)
+        layers.mark(c, 'map-labels')
         for item in ch['labels']:
             if item['panel'] != panel or item.get('indexed_by_id'):
                 continue
@@ -468,6 +548,7 @@ class Book:
                     rectangle(c, x0, h-y1, x1-x0, y1-y0, self.wine)
                 label(c,xtext,ytext,item['display'],item['size'],item['face'],
                       self.amber if item.get('host') else WHITE)
+        layers.mark(c, 'locator')
         draw_locator(c, ch, panel, self.wine, dest[1], dest[0]+dest[2])
         c.showPage()
 
@@ -486,26 +567,19 @@ class Book:
         keys = ch['sections'][0]['keys']
         label(c,17,106,'Symbols and counts',11,BOLD)
         label(c,78,106,'Named objects and panel / page' if ch['plate']=='SLSL1' else 'Map callouts',11,BOLD)
-        key_w, key_h = 420 * mm, 297 * mm
-        y, previous_padding = 97, 1.26
+        slot = art.KEY_SLOT_PT
+        slot_mm = slot/mm
         orbital = ch['plate'] != 'SLSL1'
         for i, key in enumerate(keys):
-            crop = key['image']['crop']
-            sx,sy,sw,sh = (v * dim for v,dim in zip(crop,(key_w,key_h,key_w,key_h)))
+            y = 97 - i*(6.1 if orbital else 5.35)
             group, _, amount = key['label'].rpartition(' / ')
-            padding = (2.4 if group=='Debris' else 1.26) if orbital else 1.0
-            dw,dh = 4.55,4.55*sh/sw
-            if i:
-                y -= 6.1 + dw*(previous_padding+padding-2*1.26)/2 if orbital else 5.35
-            previous_padding = padding
-            dest = (17-dw*(padding-1)/2,y-1.15-dh*(padding-1)/2,dw*padding,dh*padding)
-            if orbital:
-                rectangle(c,*dest,self.wine if group=='Debris' else self.amber)
-            place_form(c,'Symbols',(sx-sw*(padding-1)/2,sy-sh*(padding-1)/2,sw*padding,sh*padding),
-                       dest,key_h)
+            layers.mark(c, layers.key_slug(group or key['label']))
+            dest = (19.275-slot_mm/2, y+1.125-slot_mm/2, slot_mm, slot_mm)
+            place_form(c,'Symbols',(0,i*slot,slot,slot),dest,len(keys)*slot)
             label(c,28 if orbital else 23,y,group or key['label'],9)
             if amount:
                 label(c,70,y,amount,9,BOLD,align='right')
+        layers.mark(c, 'index-entries')
         items = ch['labels']
         if ch['plate'] == 'SLSL1':
             items = sorted(items, key=lambda i:i['name'].casefold())
@@ -533,6 +607,7 @@ class Book:
             debris = next(item for item in items if item.get('group')=='objects-debris')
             label(c,17,18.6,f"White Xs mark debris. Callout {debris['tag']} on panel "
                   f"{art.LETTERS[debris['panel']]} (page {debris['page']}) marks {debris['name']}.",9)
+        layers.mark(c, 'folio')
         label(c,H-17,17.7,f"Index   /   {n}",9,align='right')
         c.showPage()
 
@@ -541,6 +616,7 @@ class Book:
         y = 105
         for section in ch['sections'][1:]:
             is_source = section.get('role') == 'sources'
+            layers.mark(c, 'sources' if is_source else 'observer-notes')
             if is_source:
                 y = 105
             x = 110 if is_source else 17
@@ -560,15 +636,17 @@ class Book:
             if y < 18:
                 raise ValueError(f"Index notes overflow in {ch['year']} {ch['plate']}: {y:.1f} mm")
             y -= 2
+        layers.mark(c, 'folio')
         label(c,H-17,15.4,f"Index   /   {n}",9,align='right')
         c.showPage()
 
-    def back(self):
+    def archive_notes(self):
         c = self.c
-        self.page('archive notes')
+        n = self.page('archive notes')
         label(c,17,H-25,'Orbital archive notes',22,BOLD,self.wine)
         y = H-41
         for year in ('1973','2026'):
+            layers.mark(c, 'archive-'+year)
             rec = json.loads((ROOT/'assets.static/observation-v5'/f'{year}-08-01'/'archive.json').read_text())
             coverage = rec['coverage']
             label(c,17,y,year,17,BOLD,self.wine)
@@ -585,11 +663,14 @@ class Book:
         paragraph(c,17,y,W-34,'Each observation uses the latest eligible element per NORAD ID from the '
                   'preceding seven days, or the nearest within the following six hours. The archive can '
                   'omit unpublished objects and objects with stale elements.')
-        self.footer(52,'Brooklyn  /  Sources')
+        self.footer(n,'Brooklyn  /  Sources')
         c.showPage()
 
-        self.page('coda')
+    def back(self):
+        c = self.c
+        n = self.page('coda')
         label(c,17,H-25,'Coda',23,BOLD,self.wine)
+        layers.mark(c, 'references')
         label(c,17,H-39,'Project reference',11,BOLD)
         label(c,17,H-46,WORK_TITLE,14,FACE,self.wine)
         label(c,17,H-53,CODA_URLS['work'],9.5)
@@ -597,6 +678,7 @@ class Book:
         label(c,17,H-71,CODA_URLS['cartofreako'],9.5)
         label(c,17,H-82,'Benjamin De Kosnik',11,BOLD)
         label(c,17,H-88,CODA_URLS['artist'],9.5)
+        layers.mark(c, 'edition-notes')
         line(c,17,H-96,W-17,H-96)
         y = H-106
         for heading, text in [
@@ -606,17 +688,18 @@ class Book:
             ('Groundstations','The 1973 observation predates Starlink. The August 2026 archive has '
              'no period groundstation inventory. These two observations therefore end with the global orbital map.'),
             ('Cartography','The maps use the AuthaGraph projection. Natural Earth supplies '
-             'the land geometry. Map labels and indexes use Atkinson Hyperlegible. Panel legends use Noto Serif Italic.'),
+             'the land geometry. Panel legends use Atkinson Hyperlegible Next ExtraLight Italic.'),
             ('Source edition','Cartofreako · vjulia · 29 November 2026. The dated archive receipts, '
              'ephemerides and checksums accompany the project’s observation-v5 data.')]:
             label(c,17,y,heading,11,BOLD)
             y = paragraph(c,17,y-5.4,W-34,text,9,4.0) - 2.6
-        self.footer(53,f'Brooklyn  /  Coda  /  A5 {EDITION}',size=6)
+        self.footer(n,f'Brooklyn  /  Coda  /  A5 {EDITION}',size=6)
         c.showPage()
 
     def compose(self):
         self.front()
         for ch in self.chapters:
+            self.opening(ch)
             if len(self.pages)+1 != ch['first']:
                 raise ValueError('Map opens on the wrong page')
             for i in range(6):
@@ -631,7 +714,7 @@ def assemble(book, ink, dest):
     with Pdf.open(book.work/'type.pdf') as pdf:
         forms = {}
         for ch in book.chapters:
-            forms[ch['plate'], ch['year']] = (ink.form(pdf,ch['art']), ink.form(pdf,ch['key']))
+            forms[ch['plate'], ch['year']] = (layers.map_form(pdf,ink,ch['art']), ink.form(pdf,ch['key']))
         for n,(page, record) in enumerate(zip(pdf.pages, book.pages, strict=True),1):
             tx,ty = art.trim_origin(n)
             page.obj.TrimBox = Array([tx*mm,ty*mm,(tx+W)*mm,(ty+H)*mm])
@@ -694,13 +777,13 @@ def build(output):
                 print(f"Preparing {plate} · {m['event']['utc'][:4]}",flush=True)
                 if m['alias'] != 'vjulia' or m['plates'][plate]['status'] != 'rendered':
                     raise ValueError('Unexpected observation or incomplete plate')
-                ch = art.source_chapter(SOURCE/m['phase'],m,plate,4+8*len(chapters),work)
+                ch = art.source_chapter(SOURCE/m['phase'],m,plate,8+10*len(chapters),work)
                 ch['starlink_labels'] = place_starlink_ids(ch)
                 place_labels(ch)
                 chapters.append(ch)
         book = Book(work,chapters,ink)
         book.compose()
-        print('Placing vector plates and checking the 53-page interior',flush=True)
+        print(f'Placing vector plates and checking the {len(book.pages)}-page interior',flush=True)
         assemble(book,ink,stage/BOOK)
         receipt = dict(title=WORK_TITLE, title_credit=TITLE_CREDIT, coda_urls=CODA_URLS,
                        edition=EDITION, file=BOOK, sha256=digest(stage/BOOK),
@@ -711,9 +794,11 @@ def build(output):
                        locator=dict(corner='bottom-right', reference_edition='v5.6', reference_page=9,
                                     position_box='MediaBox', grid_inset_mm=dict(right=art.BLEED,bottom=art.BLEED),
                                     caption='left', frame=False,
-                                    lettering=dict(cells_and_panel=PANEL_EMPHASIS, details=PANEL_FACE,
-                                                   size_pt=9, cmyk=list(PANEL_TEXT))),
+                                    scale=art.LOCATOR_SCALE, lettering=dict(face=PANEL_FACE, weight=200,
+                                    size_pt=art.LOCATOR_TYPE_PT, svg_color='#767676', cmyk=list(PANEL_TEXT), halo='white')),
                        debris_linear_scale=art.DEBRIS_SCALE, reading_type_minimum_pt=9,
+                       legend_symbols=dict(size_pt=art.KEY_ICON_PT,background='none',
+                                          debris=dict(fill='white',stroke='process black',stroke_pt=art.KEY_X_OUTLINE_PT)),
                        catalogued_symbol=dict(shape='triangle',color=art.CATALOGUED_BLUE),
                        starlink_id_type_pt=art.STARLINK_ID_PT,
                        starlink_id_placement=dict(horizontal='center',vertical='above',leaders=False),
@@ -745,7 +830,7 @@ def main():
         receipt = json.loads((output/'edition.json').read_text())
         pdf = output/Path(receipt['file']).name
         result = validate(pdf,receipt,SOURCE)
-        if (output/svg_pages.DIRECTORY).exists():
+        if receipt['edition']=='v5.9' or (output/svg_pages.DIRECTORY).exists():
             result['svg_pages'] = svg_pages.check_bundle(output/svg_pages.DIRECTORY,pdf,receipt)
         print(json.dumps(result,indent=2))
     elif args.svg_pages and (output/'edition.json').is_file():

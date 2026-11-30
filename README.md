@@ -380,7 +380,8 @@ As of 29 November 2026, the verified gallery contains 23 World maps and
 Los Angeles has a predicted sky, with its orbital pair awaiting the
 31 December UTC observation. Open `output/starlink-star-light-v5/index.html`
 after building.
-[v5 observations and production record](docs/development/20261129_starlink_star_light_v5.md#production-record)
+[v5 observations and production record](docs/development/20261129_starlink_star_light_v5.md#production-record) ·
+[Julia Bryan-Wilson A5 book and v5.9 proof](docs/development/20261129_starlink_star_light_v6.a5.md)
 
 Anthropocene generation defaults to two separately pinned accepted families
 for complete 2025 and partial 2026: the source-separated particulate

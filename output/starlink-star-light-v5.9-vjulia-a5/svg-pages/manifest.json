@@ -1,0 +1,1480 @@
+{
+  "pdf": "vjulia-starlink-star-light-v5.9-a5.pdf",
+  "pdf_sha256": "2465d0d165460f4a4457ef236d5624b8508015c5be0a66c0f108bfc313705558",
+  "archive": "vjulia-starlink-star-light-v5.9-a5-svg-pages.zip",
+  "archive_sha256": "bab241972cdaeeb55867e9a395986280975da9af1583dcf1455866d0f305ff84",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.svg",
+      "sha256": "db66efdc70c35267c8c63906da4fdcf82f77078a9b39ac91e47d62a8a8aad3f5",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "title",
+        "work-title",
+        "observation-dates",
+        "dedication",
+        "folio"
+      ]
+    },
+    {
+      "page": 2,
+      "file": "page-02.svg",
+      "sha256": "5f43a8766c0af7f3b59df5eb91d1a44ab8c3a50a28f31e8f631b8a04737af4d9",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observations",
+        "folio"
+      ]
+    },
+    {
+      "page": 3,
+      "file": "page-03.svg",
+      "sha256": "469670b548581c77eeeb0edd14e3f592542c5abe46a3fc05407176e970a51518",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "reading-guide",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-galaxy",
+        "sky-nebula",
+        "sky-supernova-remnant",
+        "sky-black-hole",
+        "sky-x-ray-binary",
+        "sky-active-galaxy",
+        "sky-quasar",
+        "sky-sun",
+        "sky-moon",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "guide-text",
+        "guide-dividers",
+        "folio",
+        "locator"
+      ]
+    },
+    {
+      "page": 4,
+      "file": "page-04.svg",
+      "sha256": "6cb4526b7cc2c3d00c93569738e4a03c2cebd0df9ef1c482771b249390c40d9c",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "contents",
+        "contents-slsl1",
+        "contents-slsl2",
+        "contents-slsl3",
+        "folio"
+      ]
+    },
+    {
+      "page": 5,
+      "file": "page-05.svg",
+      "sha256": "6509d2a76a5ee966530909aadbc0d9850ac86a1c732950933951fbc4f19d2894",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "archive-notes",
+        "archive-1973",
+        "archive-2026",
+        "folio"
+      ]
+    },
+    {
+      "page": 6,
+      "file": "page-06.svg",
+      "sha256": "4d42a46a6f0c5457361e41f54f5c8f068f7d70710c23c4a9469946b12fcf4ca6",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 7,
+      "file": "page-07.svg",
+      "sha256": "ca7e4669aa2b24cccda4c63b752554c56fded4a008b98e48f2204684e77eb48e",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 8,
+      "file": "page-08.svg",
+      "sha256": "14e4017caf075f80ae10f4c4695178b6a9a7eeb3aff49049c62b938ec8b49eb3",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-supernova-remnant",
+        "sky-black-hole",
+        "sky-quasar",
+        "sky-sun",
+        "sky-moon",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 9,
+      "file": "page-09.svg",
+      "sha256": "5bc100b8095341c6bc5e5eae0f0c3c6a81ffa85031b9e663cfb5714957ac71ee",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-nebula",
+        "sky-supernova-remnant",
+        "sky-planet",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 10,
+      "file": "page-10.svg",
+      "sha256": "540112185a901d24a7cec702548e8c8ff7ed731c88f04bc5aeaf01a3f3a1650d",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-galaxy",
+        "sky-supernova-remnant",
+        "sky-x-ray-binary",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 11,
+      "file": "page-11.svg",
+      "sha256": "d86a5f97b3d7754320be9c9274ee7d2951afef6963e2b4f49d78e9b4c7680aca",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-planet",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 12,
+      "file": "page-12.svg",
+      "sha256": "2f08b8933cc26eeaf208aebf1610f940d2f97b0d688cc56e710b5726918235c4",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-active-galaxy",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 13,
+      "file": "page-13.svg",
+      "sha256": "3b1acdc19012636eee21f8bc8b04901b93ffa9d244c55ed53fafe43e4b3faa13",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-galaxy",
+        "sky-black-hole",
+        "sky-planet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 14,
+      "file": "page-14.svg",
+      "sha256": "dca12cc206fab6855b8875b838630729a9adb658ee68038ac36b9511f4bb1ee5",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-star",
+        "key-exoplanet-host",
+        "key-galaxy",
+        "key-nebula",
+        "key-supernova-remnant",
+        "key-black-hole",
+        "key-x-ray-binary",
+        "key-active-galaxy",
+        "key-quasar",
+        "key-sun",
+        "key-moon",
+        "key-planet",
+        "key-asteroid",
+        "key-comet",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 15,
+      "file": "page-15.svg",
+      "sha256": "1d9f5f3e0c619c0e18bfc2b588365a93e76c59fdd87f158b7fe03a4d922bb49a",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 16,
+      "file": "page-16.svg",
+      "sha256": "57fc95b6e870f1c897eafc7cd780032a9eb3c088a3069230af6ef484cb99f23e",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 17,
+      "file": "page-17.svg",
+      "sha256": "60cb9a26832381f870b16e4870ad1eafc8168de34069f688a1e0adf993a1eb7f",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 18,
+      "file": "page-18.svg",
+      "sha256": "c7407fa0e65dcedcd0f3d971ba7876e4e41e15112329ef9d80147d1a92cf54c5",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-supernova-remnant",
+        "sky-black-hole",
+        "sky-quasar",
+        "sky-sun",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 19,
+      "file": "page-19.svg",
+      "sha256": "29427d5a74a74156406dcc65422b2700e2e1792d8cd3e6a2136355a719bfd184",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-nebula",
+        "sky-supernova-remnant",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 20,
+      "file": "page-20.svg",
+      "sha256": "001bbdcccc5f42d7b61c1f8fdbb37b8a5509c4570fd0ad2f19504150f139abff",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-galaxy",
+        "sky-supernova-remnant",
+        "sky-x-ray-binary",
+        "sky-x-ray-transient",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 21,
+      "file": "page-21.svg",
+      "sha256": "941375bb2d2f08d31417e04508271c0ca4bb9ca193404a05553dae277a381ed1",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-moon",
+        "sky-planet",
+        "sky-asteroid",
+        "sky-comet",
+        "sky-x-ray-transient",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 22,
+      "file": "page-22.svg",
+      "sha256": "2a884b397568f08ef84541fa28526a52e75e6483ef080ac2f9d46d071cec0d71",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-active-galaxy",
+        "sky-asteroid",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 23,
+      "file": "page-23.svg",
+      "sha256": "fa933e6a1bf2ca6de46f92e8f8807771a516538b542a484f2ef979ca6fa224e1",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "ecliptic",
+        "galactic-equator",
+        "sky-star",
+        "sky-exoplanet-host",
+        "sky-galaxy",
+        "sky-black-hole",
+        "sky-comet",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 24,
+      "file": "page-24.svg",
+      "sha256": "87c314ad8809516081045b54b8845cc3467720140f7be18b6a01dc19e9fb1669",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-star",
+        "key-exoplanet-host",
+        "key-galaxy",
+        "key-nebula",
+        "key-supernova-remnant",
+        "key-black-hole",
+        "key-x-ray-binary",
+        "key-active-galaxy",
+        "key-quasar",
+        "key-sun",
+        "key-moon",
+        "key-planet",
+        "key-asteroid",
+        "key-comet",
+        "key-x-ray-transient",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 25,
+      "file": "page-25.svg",
+      "sha256": "75176a2a08979e6a9204f288ebea6d903da21711d4fbdf87e4e410c81b1daf83",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 26,
+      "file": "page-26.svg",
+      "sha256": "eb4834d5c3896accce009ef390c0de7343e4b4822099672ef02b9b5388ba20de",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 27,
+      "file": "page-27.svg",
+      "sha256": "dae86fc46b953379541cc4ea1ea63e7bb6fdefb77052a576699f718596a976fb",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 28,
+      "file": "page-28.svg",
+      "sha256": "ee69445b67660696172200501447f8346567c4fbac2873e8875e28365410fa8e",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 29,
+      "file": "page-29.svg",
+      "sha256": "ce22abac8cf34733939a00c5637dca5a24627252b574a900db50ac1641b8a50d",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 30,
+      "file": "page-30.svg",
+      "sha256": "22174b4c64eb33885e3746020ff66277c7b9b70de07c6dde1262f10ea978af47",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 31,
+      "file": "page-31.svg",
+      "sha256": "df661a9a7a9f74f4a85f2bd9b5a6fc3753fa7c04427d57ac58b9d796939cb1aa",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "locator"
+      ]
+    },
+    {
+      "page": 32,
+      "file": "page-32.svg",
+      "sha256": "3d5cdae63af170c1f2817814d7f856dd63805ee7fd03fba6168450189cc10805",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "locator"
+      ]
+    },
+    {
+      "page": 33,
+      "file": "page-33.svg",
+      "sha256": "bdb208f438274db7fdf7b4f354a90a9bfd083853afa3a5c882307ca5d60a5883",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "objects-debris",
+        "objects-catalogued",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 34,
+      "file": "page-34.svg",
+      "sha256": "d8f17d6f7ce988994e694d3d5a9c395cffd5016e33811a5b46bff4c486c44c2a",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-debris",
+        "key-catalogued-objects",
+        "key-rocket-bodies",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 35,
+      "file": "page-35.svg",
+      "sha256": "de4b60523fee7af0cd264d9658568e195300addb072b8844277da843141107e1",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 36,
+      "file": "page-36.svg",
+      "sha256": "799fc479c6c3fb1a14b374b7be861cdffe87b1798871920097d902a98682dc44",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 37,
+      "file": "page-37.svg",
+      "sha256": "88a39465c47008a404ad5a7b6b8d28e0c3a64604c0c4586f38adced56b708576",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 38,
+      "file": "page-38.svg",
+      "sha256": "a4529534fed34485a66299f98ff9d6c3a1efd5b19871751ac5cf5a35cf93f9ae",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-science",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "gps",
+        "glonass",
+        "galileo",
+        "starlink-ids",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 39,
+      "file": "page-39.svg",
+      "sha256": "1d1b787dde5bc3cdb262b3512f43799e1ca1ac74211daec5cb8cbdb88b2cb028",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "gps",
+        "glonass",
+        "starlink-ids",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 40,
+      "file": "page-40.svg",
+      "sha256": "c916ff343d36a4e0efe52eaf09a5afa820f0a71e858548271215252a6045665d",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "gps",
+        "glonass",
+        "galileo",
+        "starlink-ids",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 41,
+      "file": "page-41.svg",
+      "sha256": "22aa26c917bcc4e94b876845bdd98ba19134d42d58864ddf7a4489ff431ef75b",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "starlink-ids",
+        "locator"
+      ]
+    },
+    {
+      "page": 42,
+      "file": "page-42.svg",
+      "sha256": "e805fdc8bb74cc888eb647800fbee494f2f5f301c4edb12c8f51571c4d256235",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-science",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "gps",
+        "glonass",
+        "galileo",
+        "starlink-ids",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 43,
+      "file": "page-43.svg",
+      "sha256": "09a753b4ba7cd30f50d72137f66d016a2282e7b16b36990c0d6a2c67ac4144e5",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "celestial-equator",
+        "observer-horizon",
+        "starlink",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "starlink-ids",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 44,
+      "file": "page-44.svg",
+      "sha256": "fda11b25199fd7bfaac462a969e48ca95782cd755c1efbe24012a69a1e8872f2",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-starlink",
+        "key-debris",
+        "key-science",
+        "key-catalogued-objects",
+        "key-rocket-bodies",
+        "key-oneweb",
+        "key-iridium",
+        "key-gps",
+        "key-glonass",
+        "key-galileo",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 45,
+      "file": "page-45.svg",
+      "sha256": "169c67c30028e1aeb49d92cb8e980708f7126d6098c3a63ed708e2a598949cf7",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 46,
+      "file": "page-46.svg",
+      "sha256": "d6216466c03514a95273050216ec46bb805a4c9418aa5bf2936c3495c8d3f8db",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 47,
+      "file": "page-47.svg",
+      "sha256": "d74c20626b152906ecc42f5f8cc83cdcd3f95f1a3b971a6cb48a99c90ef57a0e",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 48,
+      "file": "page-48.svg",
+      "sha256": "02e4ad86224e488fa65ca44159fb08c3b3af57a521dcbbe6a690780b7c37e4e3",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "locator"
+      ]
+    },
+    {
+      "page": 49,
+      "file": "page-49.svg",
+      "sha256": "ec0386b84a164a494d969fe26effe821d9dc71962dbc87d5ea652c7e1cc922d4",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 50,
+      "file": "page-50.svg",
+      "sha256": "ef87e5b6a61bd4e7add47bf8f4b654cf6d28747c8d359f07b9908eba5a1591c3",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "locator"
+      ]
+    },
+    {
+      "page": 51,
+      "file": "page-51.svg",
+      "sha256": "0bc804a207b08428f580a6d05a242d637f8cf0d24ae25ab9e03a4179750a2b80",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 52,
+      "file": "page-52.svg",
+      "sha256": "8a1027ece3fff4dc1d28c327c59d6c85b472c197747d66bc886c56ef1a60e615",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "reference-site",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 53,
+      "file": "page-53.svg",
+      "sha256": "ca4f16bae0faeca69d839dec4061fd5a8885acc10243b99fe3a9ba3253f9be22",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "locator"
+      ]
+    },
+    {
+      "page": 54,
+      "file": "page-54.svg",
+      "sha256": "b7e8a80fded213037592f6137bb14389ab25488ca13dbece0a9c372b1615ca57",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-debris",
+        "key-catalogued-objects",
+        "key-rocket-bodies",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 55,
+      "file": "page-55.svg",
+      "sha256": "8fe8490ccc7be57b09f4d2b407d36d61be63418b7e6580675132161c080f9b24",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 56,
+      "file": "page-56.svg",
+      "sha256": "d9d7689810f472b05cadc85c0342eda906f00d763ac13a2485b51ec63adfc77f",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "map-title"
+      ]
+    },
+    {
+      "page": 57,
+      "file": "page-57.svg",
+      "sha256": "27894ad8c4c405b763f4a4e461e2dae96143ede451ef7ae49f8455e76e1e5a88",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "observation-date"
+      ]
+    },
+    {
+      "page": 58,
+      "file": "page-58.svg",
+      "sha256": "3dd18e7b7fab2468e2e1549888fc821457bf44fbff895a478a1b03999ea81ed4",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-human-presence",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 59,
+      "file": "page-59.svg",
+      "sha256": "96bb3bfaa2ec37feb5eea07bc9efb2fe8615d62e875ad5ebca93eed16e4a2c26",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-human-presence",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 60,
+      "file": "page-60.svg",
+      "sha256": "26f31dcb52efed184539f80f6481394712e3ca6a59d20e8b9b15b3b041500c32",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-human-presence",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 61,
+      "file": "page-61.svg",
+      "sha256": "78c4eb3938807448f11a9e1592c5d199c726ab09f9d229280f6ffa506b4fb229",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 62,
+      "file": "page-62.svg",
+      "sha256": "187cbd06851a8651f463a320e28ccd6aff521015ec694dad5b7b8b3830e6af90",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-human-presence",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "reference-site",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 63,
+      "file": "page-63.svg",
+      "sha256": "32c0d77bc3ba58f558d0c1e3ff421bd90e24cbec8f25c4b05942901d640fe805",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "terrestrial-land",
+        "starlink",
+        "terrestrial-reference",
+        "representative-ground-tracks",
+        "objects-debris",
+        "objects-science",
+        "objects-catalogued",
+        "objects-rocket-body",
+        "oneweb",
+        "iridium",
+        "planet",
+        "gps",
+        "glonass",
+        "galileo",
+        "map-labels",
+        "locator"
+      ]
+    },
+    {
+      "page": 64,
+      "file": "page-64.svg",
+      "sha256": "20ba45e0717c78e8373fe9410e128e8c6b60e38178898841b98d66f2cb0e84c0",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index",
+        "key-starlink",
+        "key-debris",
+        "key-science",
+        "key-human-presence",
+        "key-catalogued-objects",
+        "key-rocket-bodies",
+        "key-oneweb",
+        "key-iridium",
+        "key-planet",
+        "key-gps",
+        "key-glonass",
+        "key-galileo",
+        "index-entries",
+        "folio"
+      ]
+    },
+    {
+      "page": 65,
+      "file": "page-65.svg",
+      "sha256": "4290c7ac3d54ccbbae156e3b387f38e55d9a90ee4f417c8b4df48fe90fb7f9af",
+      "pdf_trim_box_pt": [
+        0.0,
+        9.0,
+        419.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "index-notes",
+        "observer-notes",
+        "sources",
+        "folio"
+      ]
+    },
+    {
+      "page": 66,
+      "file": "page-66.svg",
+      "sha256": "3ed3c3d144100eafc74fe22d476dec21e98a9edda93610adad41ccb63db8cb4a",
+      "pdf_trim_box_pt": [
+        9.0,
+        9.0,
+        428.76,
+        604.44
+      ],
+      "layers": [
+        "background",
+        "coda",
+        "references",
+        "edition-notes",
+        "folio"
+      ]
+    }
+  ]
+}

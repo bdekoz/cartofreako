@@ -17,9 +17,10 @@ import vjulia_a5_art as art
 from dataset import digest
 
 Q = art.Q
-PAGE9_LOCATOR = ('v5.7','v5.8')
+PAGE9_LOCATOR = ('v5.7','v5.8','v5.9')
 CENTERED_IDS = ('v5.6',*PAGE9_LOCATOR)
 EDGE_GRID = ('v5.5',*CENTERED_IDS)
+NEXT_FONT = '+AtkinsonHyperlegibleNext-ExtraLightItalic'
 
 
 def require(condition, message):
@@ -120,6 +121,10 @@ def check_panel_grid(page, active, edition, guide=False):
             baseline = reader(point(multiply(matrix,tuple(map(float,args))),0,0))
         elif op == 'Tj':
             value = str(args[0])
+            if edition=='v5.9' and (value in tuple('ABCDEF') or value.startswith(('Panel ','SLSL'))):
+                require(str(font.BaseFont).endswith(NEXT_FONT) and size==art.LOCATOR_TYPE_PT and
+                        float(font.FontDescriptor.ItalicAngle)<0 and fill==(0,0,0,.617),
+                        'Incorrect ExtraLight Italic map lettering')
             if edition=='v5.8' and not guide and (value in tuple('ABCDEF') or value.startswith(('Panel ','SLSL'))):
                 face = 'NotoSerif-Italic' if value.startswith('SLSL') else 'NotoSerif-SemiBoldItalic'
                 require(str(font.BaseFont).endswith('+'+face) and float(font.FontDescriptor.ItalicAngle)<0
@@ -132,7 +137,7 @@ def check_panel_grid(page, active, edition, guide=False):
                 glyphs = bytes(args[0])
                 width = sum(float(font.Widths[b-int(font.FirstChar)]) for b in glyphs)*size/1000
                 width += (len(glyphs)-1)*tracking
-                require(size==9,'Incorrect locator caption type size')
+                require(size==(art.LOCATOR_TYPE_PT if edition=='v5.9' else 9),'Incorrect locator caption type size')
                 captions.append((*baseline, width/mm, float(font.FontDescriptor.Descent)*size/1000/mm))
     require(len(red)==1 and len(letters)==6,'Expected six panel letters and one red cell')
     x0,y0,x1,y1 = red[0]
@@ -161,16 +166,22 @@ def check_panel_grid(page, active, edition, guide=False):
                 sheet_right,_ = reader((media[2],media[3]))
                 # Golden positions measured in the v5.6 PDF, page 9, from the lower-left
                 # corner of the entire sheet when turned for reading. Trim alternates.
+                scale = .75 if edition=='v5.9' else 1
+                edge = 191.633+3*7.2
                 require(same((left-sheet_left,bottom-sheet_bottom,sheet_right-left-3*cw,cw,ch),
-                             (191.633,3.175,3.175,7.2,5.6)),'Grid does not match the reference page 9')
-                reference = ((150.234,10.325),(141.243,4.725))
-                require(len(captions)==2 and all(same((x-sheet_left,y-sheet_bottom),ref)
-                        for (x,y,_,_),ref in zip(captions,reference)),
-                        'A locator caption moved from its page 9 origin')
+                             (edge-21.6*scale,3.175,3.175,7.2*scale,5.6*scale)),
+                        'Grid does not match its page 9 corner')
+                type_scale = art.LOCATOR_TYPE_PT/9 if edition=='v5.9' else 1
+                reference = [(3.175+(y-3.175)*scale,(191.633-2-x)*type_scale)
+                             for x,y in ((150.234,10.325),(141.243,4.725))]
+                require(len(captions)==2 and all(same((y-sheet_bottom,width),ref)
+                        for (_,y,width,_),ref in zip(captions,reference)),
+                        'Incorrect locator caption baseline or width')
             else:
                 require(same((left+3*cw,bottom,cw,ch),(art.PANEL_W,0,7.2,5.6)),
                         'The six-cell grid itself must touch the bottom and right trim')
-            require(len(captions)==2 and all(abs(x+w-(left-2))<.02 and y+desc>bottom and y<bottom+2*ch
+            gap = 1.5 if edition=='v5.9' else 2
+            require(len(captions)==2 and all(abs(x+w-(left-gap))<.02 and y+desc>bottom and y<bottom+2*ch
                     for x,y,w,desc in captions),'Captions must sit directly to the left of the grid')
             require(not any(x<left-.2 and y<=bottom+.02 and r>=art.PANEL_W-.02 and bottom+2*ch-.02<=t<art.PANEL_H
                             for x,y,r,t in rectangles),'Outer legend box is still present')
@@ -200,15 +211,21 @@ def check_panel_grid(page, active, edition, guide=False):
     return []
 
 
-def check_illustrated_guide(page, master):
+def check_illustrated_guide(page, master, edition):
     """Recover all seven printed crops, their panel labels and the overview's join lines."""
     resource = page.Resources.XObject['/GuideMap']
-    require(resource.objgen==master.objgen,'Guide must use the same vector master as pages 4–9')
+    require(resource.objgen==master.objgen,'Guide must use the same vector master as the first six panels')
     matrix, clip, fill = (1,0,0,1,0,0), None, None
     stack, views, words, rules, red = [], [], [], [], []
-    for ins in Q.parse_content_stream(page,operators='q Q cm k re f f* W W* Do Tm Tj m l S'):
+    section = None
+    locator_words = []
+    for ins in Q.parse_content_stream(page,operators='q Q cm k re f f* W W* Do Tf Tm Tj m l S MP'):
         op,args = str(ins.operator),ins.operands
-        if op=='q':
+        if op=='MP':
+            section = str(args[0])
+        elif op=='Tf':
+            font,size = page.Resources.Font[args[0]],float(args[1])
+        elif op=='q':
             stack.append((matrix,clip,fill))
         elif op=='Q':
             matrix,clip,fill = stack.pop()
@@ -230,11 +247,15 @@ def check_illustrated_guide(page, master):
             baseline = point(multiply(matrix,tuple(map(float,args))),0,0)
         elif op=='Tj':
             words.append((str(args[0]),*baseline))
+            if edition=='v5.9' and section=='/CF-locator':
+                require(str(font.BaseFont).endswith(NEXT_FONT) and size==art.LOCATOR_TYPE_PT and fill==(0,0,0,.617),
+                        'Guide locator must match the map locator lettering')
+                locator_words.append(str(args[0]))
         elif op=='m':
             start = point(matrix,*map(float,args))
         elif op=='l':
             end = point(matrix,*map(float,args))
-        elif op=='S' and len(views)==7:
+        elif op=='S' and len(views)==7 and (edition!='v5.9' or section=='/CF-guide-dividers'):
             rules.append((*start,*end))
     require(len(views)==7,'Expected six map crops and one full map')
     windows = [(x,y,art.PANEL_W,art.PANEL_H) for x,y in art.PANELS] + [(0,0,art.MAP_W,art.MAP_H)]
@@ -263,7 +284,9 @@ def check_illustrated_guide(page, master):
     for px in (art.PANELS[2][0],art.PANEL_W,art.PANELS[4][0],art.PANELS[2][0]+art.PANEL_W):
         x = left+px*dx
         require(any(same(s,(x,bottom,x,top)) for s in rules),'Missing column overlap in the overview')
-    for py in (art.PANELS[1][1],art.PANEL_H):
+    if edition=='v5.9':
+        require(len(rules)==5 and len(locator_words)==24,'Expected four vertical guides, one fold and 24 guide labels')
+    for py in ((art.MAP_H/2,) if edition=='v5.9' else (art.PANELS[1][1],art.PANEL_H)):
         y = top-py*dy
         require(any(same(s,(left,y,right,y)) for s in rules),'Missing row overlap in the overview')
     a_labels = [(x,y) for word,x,y in words if word=='A']
@@ -294,7 +317,7 @@ def check_title_credit(page, credit):
     require(found==1,'Title-page credit must appear exactly once')
 
 
-def check_coda_type(page, title, urls, edition):
+def check_coda_type(page, title, urls, edition, folio):
     """Read the printed type and verify the artist has a separate section below the atlas URL."""
     headings = {'Project reference','Cartofreako','Benjamin De Kosnik','Observations',
                 'Groundstations','Cartography','Source edition'}
@@ -308,7 +331,7 @@ def check_coda_type(page, title, urls, edition):
             x,y = map(float,args[-2:])
         else:
             value = str(args[0])
-            if value in ('53',footer):
+            if value in (str(folio),footer):
                 expected = 6
             elif value=='Coda':
                 expected = 23
@@ -321,18 +344,18 @@ def check_coda_type(page, title, urls, edition):
             else:
                 expected = 9
             require(size==expected and ('Bold' in str(font.BaseFont))==
-                    (value=='Coda' or value in headings or value=='53'),f'Wrong Coda type for {value}')
+                    (value=='Coda' or value in headings or value==str(folio)),f'Wrong Coda type for {value}')
             positions[value] = (x,y)
     order = ['Coda','Project reference',title,urls['work'],'Cartofreako',urls['cartofreako'],
              'Benjamin De Kosnik',urls['artist'],'Observations','Groundstations','Cartography','Source edition']
-    require(all(k in positions for k in order) and '53' in positions and footer in positions and
+    require(all(k in positions for k in order) and str(folio) in positions and footer in positions and
             all(abs(positions[k][0]-17*mm)<.02 for k in order) and
             all(positions[a][1]>positions[b][1]+4*mm for a,b in zip(order,order[1:])) and
             positions[urls['cartofreako']][1]-positions['Benjamin De Kosnik'][1]>=9*mm,
             'Coda sections, URLs or footer are misplaced')
 
 
-def printed_ids(page, number, edition):
+def printed_ids(page, number, edition, chapter_first, last_folio):
     """Read each small catalog number's actual advance, type size and printed baseline."""
     matrix, size = (1,0,0,1,0,0), 0
     font = None
@@ -352,9 +375,11 @@ def printed_ids(page, number, edition):
             text_matrix = multiply(matrix,tuple(map(float,args)))
         elif op in ('Tj','TJ') and size < 9:
             ident = str(args[0])
-            if edition in CENTERED_IDS and number==53 and ident in ('53',f'Brooklyn  /  Coda  /  A5 {edition}') and size==6:
+            if edition=='v5.9' and size==art.LOCATOR_TYPE_PT and str(font.BaseFont).endswith(NEXT_FONT):
                 continue
-            require(28 <= number <= 33 and size == (5 if edition in CENTERED_IDS else 6) and op == 'Tj' and
+            if edition in CENTERED_IDS and number==last_folio and ident in (str(number),f'Brooklyn  /  Coda  /  A5 {edition}') and size==6:
+                continue
+            require(chapter_first <= number < chapter_first+6 and size == (5 if edition in CENTERED_IDS else 6) and op == 'Tj' and
                     same(text_matrix[:4],(0,1,-1,0)) and
                     ident.isascii() and ident.isdecimal() and ident not in found,
                     f'Unexpected small text on page {number}')
@@ -378,13 +403,77 @@ def check_id_leaders(page, amber):
         elif op=='Tf':
             size = float(args[1])
         elif op=='Tj':
-            if size==5:
+            if size==5 and str(args[0]).isdecimal():
                 require(segments==0,'A leader was drawn among the centered Starlink IDs')
         else:
             path.append(op)
 
 
-def check_orbital_symbols(map_form, key_form, blue, count, master, key_svg, debris_scale):
+def check_uniform_key(page, keys):
+    """Read the real key placements, paper and outlined X from the print PDF."""
+    from vjulia_a5_layers import key_slug
+    matrix = (1,0,0,1,0,0)
+    stack, placements = [], []
+    section = ''
+    for ins in Q.parse_content_stream(page,operators='MP q Q cm Do S s f f* B B* b b*'):
+        op,args = str(ins.operator),ins.operands
+        if op=='MP':
+            section = str(args[0]).removeprefix('/CF-')
+        elif op=='q':
+            stack.append(matrix)
+        elif op=='Q':
+            matrix = stack.pop()
+        elif op=='cm':
+            matrix = multiply(matrix,tuple(map(float,args)))
+        elif section.startswith('key-'):
+            require(op=='Do' and str(args[0])=='/Symbols' and same(matrix[:4],(0,1,-1,0)),
+                    'Each legend row must place its symbol at print size on bare paper')
+            placements.append(section)
+    require(placements==[key_slug(k['label'].rsplit(' / ',1)[0]) for k in keys],
+            'A printed symbol is missing or in the wrong row')
+    form = page.Resources.XObject['/Symbols']
+    require(same(form.BBox,(0,0,16,16*len(keys))), 'Unexpected print size of the symbol sheet')
+    rectangle = False
+    for ins in Q.parse_content_stream(form,operators='re n m f f* B B* b b*'):
+        op = str(ins.operator)
+        if op in ('re','n','m'):
+            rectangle = op=='re'
+        else:
+            require(not rectangle, 'A legend icon has a painted rectangular backplate')
+    if 'key-debris' not in placements:
+        return
+    fill = stroke = width = None
+    stack = []
+    vertices, closed = [], []
+    crosses = []
+    for ins in Q.parse_content_stream(form,operators='q Q k K w m l h B B*'):
+        op,args = str(ins.operator),ins.operands
+        if op=='q':
+            stack.append((fill,stroke,width))
+        elif op=='Q':
+            fill,stroke,width = stack.pop()
+        elif op=='k':
+            fill = tuple(map(float,args))
+        elif op=='K':
+            stroke = tuple(map(float,args))
+        elif op=='w':
+            width = float(args[0])
+        elif op=='m':
+            vertices = [tuple(map(float,args))]
+        elif op=='l':
+            vertices.append(tuple(map(float,args)))
+        elif op=='h':
+            closed = vertices
+        elif op in ('B','B*') and len(closed)==12:
+            require(fill==(0,0,0,0) and stroke==(0,0,0,1) and width==.25,
+                    'The debris key must be white with a 0.25 pt process-black outline')
+            xs,ys = zip(*closed)
+            crosses.append(((min(xs)+max(xs))/2,(min(ys)+max(ys))/2,max(xs)-min(xs),max(ys)-min(ys)))
+    require(len(crosses)==1 and same(crosses[0],(8,(placements.index('key-debris')+.5)*16,7.75,7.75)),
+            'Expected one eight-point outlined debris X in its legend row')
+
+
+def check_orbital_symbols(map_form, key_form, blue, count, master, key_svg, debris_scale, uniform_keys):
     """Check the triangles and the printed span and pen of the X in both forms."""
     color = (' '.join(f'{v:.5f}' for v in blue) + ' k ').encode()
     num = rb'([-+.\d]+)\s+'
@@ -427,7 +516,8 @@ def check_orbital_symbols(map_form, key_form, blue, count, master, key_svg, debr
                 total += 1
         # The cyclic map can paint additional copies across its projection seam.
         require(total==1 if is_key else total>=count,'Missing blue triangles in the map or key')
-        require(enlarged_x, 'Incorrect size or pen weight for the white debris X')
+        if not is_key or not uniform_keys:
+            require(enlarged_x, 'Incorrect size or pen weight for the white debris X')
 
 
 def compare_reassembled(pdf, chapters):
@@ -476,10 +566,36 @@ def compare_reassembled(pdf, chapters):
     return round(worst,4)
 
 
+def check_opening(page, expected, background, foreground):
+    matrix = (1,0,0,1,0,0)
+    words, fills = [], []
+    for ins in Q.parse_content_stream(page,operators='cm k re f f* Tf Tj'):
+        op,args = str(ins.operator),ins.operands
+        if op=='cm':
+            matrix = multiply(matrix,tuple(map(float,args)))
+        elif op=='k':
+            color = tuple(map(float,args))
+        elif op=='re':
+            x,y,w,h = map(float,args)
+            bounds = (*point(matrix,x,y),*point(matrix,x+w,y+h))
+        elif op in ('f','f*'):
+            require(same(bounds,page.mediabox) and same(color,background),'Opening ground must fill the bleed in amber')
+            fills.append(bounds)
+        elif op=='Tf':
+            size = float(args[1])
+        elif op=='Tj':
+            require(same(color,foreground) and size>=40,'Opening must use large wine type')
+            words.append(str(args[0]))
+    require(len(fills)==1 and ' '.join(words)==expected, 'Incorrect title/date opening')
+
+
 def validate(path, receipt, source):
     require(digest(path)==receipt['sha256'],'PDF digest differs from the edition receipt')
+    edition = receipt['edition']
+    expanded = edition=='v5.9'
+    total_pages = 66 if expanded else 53
     text = subprocess.check_output(['pdftotext','-raw',str(path),'-'],text=True).split('\f')
-    require(len(text)==54 and not text[-1].strip(),'Expected 53 extractable pages')
+    require(len(text)==total_pages+1 and not text[-1].strip(),'Missing extractable publication pages')
     text = [' '.join(p.split()) for p in text[:-1]]
     seen, fonts = set(), set()
     ink = 0
@@ -525,7 +641,7 @@ def validate(path, receipt, source):
         require(oi.S==Q.Name.GTS_PDFX and int(oi.DestOutputProfile.N)==4 and
                 hashlib.sha256(oi.DestOutputProfile.read_bytes()).hexdigest()==receipt['output_profile_sha256'],
                 'Missing or different CMYK output profile')
-        require(len(pdf.pages)==len(receipt['pages'])==53,'Expected 53 interior pages')
+        require(len(pdf.pages)==len(receipt['pages'])==total_pages,'Incorrect number of interior pages')
         ids_by_page = {}
         for n,p in enumerate(pdf.pages,1):
             media = (0,0,(5.83+.125)*72,(8.27+.25)*72)
@@ -536,7 +652,7 @@ def validate(path, receipt, source):
                     int(p.obj.get('/Rotate',0))==0 and '/Annots' not in p.obj,
                     f'Page {n} has an invalid trim, rotation or annotation')
             inspect(p.obj,p.Resources)
-            ids_by_page[n] = printed_ids(p,n,edition)
+            ids_by_page[n] = printed_ids(p,n,edition,receipt['chapters'][3]['first'],total_pages)
         title = pdf.pages[0]
         require(edition in ('v5.3','v5.4',*EDGE_GRID) and
                 receipt['file']==path.name==f'vjulia-starlink-star-light-{edition}-a5.pdf' and
@@ -554,6 +670,17 @@ def validate(path, receipt, source):
             require(text[1].startswith('Earth observations ') and
                     text[1].partition('Contents ')[2].partition(' Brooklyn / Observations')[0]==contents,
                     'Page 2 must pair both years and their page ranges under each map type')
+        if expanded:
+            require('Contents' not in text[1] and text[1].startswith('Earth observations ') and
+                    text[3].startswith('Contents Map Year Opening Plates Index') and
+                    text[4].startswith('Orbital archive notes'), 'Incorrect order of introductory pages')
+            title_lines = []
+            for ins in Q.parse_content_stream(title,operators='Tf Tj'):
+                if str(ins.operator)=='Tf':
+                    size = float(ins.operands[1])
+                elif size==56:
+                    title_lines.append(str(ins.operands[0]))
+            require(' '.join(title_lines)==receipt['title'],'The complete title must be set in 56 pt')
         if edition in EDGE_GRID:
             work_title = 'Star light, Star bright, Starlink I see tonight'
             credit = ('astro and orbital astro chart for Julia Bryan-Wilson prepared '
@@ -565,20 +692,21 @@ def validate(path, receipt, source):
             check_title_credit(title,credit)
             urls = dict(work='https://benjamin.dekosnik.com/star-light-star-bright-starlink-i-see-tonight/',
                         cartofreako='http://cartofreako.org/',artist='https://benjamin.dekosnik.com/')
-            require(receipt['coda_urls']==urls and receipt['pages'][52]['kind']=='coda' and
-                    text[52].startswith('Coda ') and work_title in text[52] and
-                    all(text[52].count(url)==1 for url in (urls['work'],urls['cartofreako'])) and
-                    urls['artist'] in text[52].split() and 'Benjamin De Kosnik' in text[52],
+            require(receipt['coda_urls']==urls and receipt['pages'][-1]['kind']=='coda' and
+                    text[-1].startswith('Coda ') and work_title in text[-1] and
+                    all(text[-1].count(url)==1 for url in (urls['work'],urls['cartofreako'])) and
+                    urls['artist'] in text[-1].split() and 'Benjamin De Kosnik' in text[-1],
                     'Missing Coda heading, project reference or site addresses')
             if centered:
-                require('About Benjamin De Kosnik' not in text[52],'Old Coda heading')
-                check_coda_type(pdf.pages[52],work_title,urls,edition)
+                require('About Benjamin De Kosnik' not in text[-1],'Old Coda heading')
+                check_coda_type(pdf.pages[-1],work_title,urls,edition,total_pages)
             else:
-                require('About Benjamin De Kosnik' in text[52],'Missing v5.5 artist heading')
-            require(receipt['pages'][2]['example']==dict(plate='SLSL1',year='1973',first=4)
+                require('About Benjamin De Kosnik' in text[-1],'Missing v5.5 artist heading')
+            first_map = 8 if expanded else 4
+            require(receipt['pages'][2]['example']==dict(plate='SLSL1',year='1973',first=first_map)
                     and 'Full map' in text[2] and 'lower-right corner' in text[2],
                     'Reading guide example or corner is incorrect')
-            check_illustrated_guide(pdf.pages[2],pdf.pages[3].Resources.XObject['/Map'])
+            check_illustrated_guide(pdf.pages[2],pdf.pages[first_map-1].Resources.XObject['/Map'],edition)
             locator = dict(corner='bottom-right',caption='left',frame=False)
             if edition in PAGE9_LOCATOR:
                 locator.update(reference_edition='v5.6',reference_page=9,position_box='MediaBox',
@@ -586,6 +714,9 @@ def validate(path, receipt, source):
                 if edition=='v5.8':
                     locator['lettering'] = dict(cells_and_panel='Noto Serif SemiBold Italic',
                                                 details='Noto Serif Italic',size_pt=9,cmyk=[0,0,0,.15])
+                elif expanded:
+                    locator.update(scale=.75,lettering=dict(face='Atkinson Hyperlegible Next ExtraLight Italic',
+                                   weight=200,size_pt=5,svg_color='#767676',cmyk=[0,0,0,.617],halo='white'))
             else:
                 locator.update(grid_at_trim=True)
             require(receipt['locator']==locator,'Incorrect locator position in the edition receipt')
@@ -597,17 +728,31 @@ def validate(path, receipt, source):
         require(receipt['catalogued_symbol']==dict(shape='triangle',color=art.CATALOGUED_BLUE) and
                 receipt['debris_linear_scale']==(3 if centered else 1.5) and receipt['reading_type_minimum_pt']==9 and
                 receipt['starlink_id_type_pt']==(5 if centered else 6),'Unexpected book symbols or type specifications')
+        uniform_keys = 'legend_symbols' in receipt
+        if uniform_keys:
+            require(receipt['legend_symbols']==dict(size_pt=8,background='none',
+                    debris=dict(fill='white',stroke='process black',stroke_pt=.25)), 'Incorrect legend symbol specification')
         if centered:
             require(receipt['starlink_id_placement']==dict(horizontal='center',vertical='above',leaders=False),
                     'Unexpected Starlink label placement')
         ink_profile = art.ProcessInk(art.PRINT_PROFILE)
         blue = ink_profile.color(ImageColor.getrgb(art.CATALOGUED_BLUE))
         amber = ink_profile.color(ImageColor.getrgb(art.AMBER))
+        wine = ink_profile.color(ImageColor.getrgb(art.WINE))
         for i,ch in enumerate(receipt['chapters']):
-            first=4+i*8
+            first=8+i*10 if expanded else 4+i*8
             plate=f'SLSL{1+i//2}'
             phase=('birth','now')[i%2]
             require(ch['plate']==plate and ch['phase']==phase and ch['first']==first,'Chapter order mismatch')
+            if expanded:
+                name = {'SLSL1':'The complete sky','SLSL2':'Above the Brooklyn horizon',
+                        'SLSL3':'The global orbital population'}[plate]
+                for folio,kind,title_text in ((first-2,'map title',name),(first-1,'observation date','1 August '+ch['year'])):
+                    require(receipt['pages'][folio-1]==dict(kind=kind,plate=plate,year=ch['year']),
+                            'Incorrect opening page or observation')
+                    check_opening(pdf.pages[folio-1],title_text,amber,wine)
+                require(f"{ch['year']} {first-2}–{first-1} {first}–{first+5} {first+6}–{first+7}" in text[3],
+                        'Contents page ranges differ from the chapter')
             manifest=json.loads((source/phase/'manifest.json').read_text())
             rec=manifest['plates'][plate]
             for name,entry in rec['sheets'].items():
@@ -621,6 +766,14 @@ def validate(path, receipt, source):
                     ch['catalogued_triangles']==groups.get('objects-catalogued',0) and
                     [(s['name'],s['xy']) for s in ch['labels']]==[(s['name'],s['xy']) for s in original],
                     'Edition population, named anchors or representative selection differs from the master')
+            if expanded:
+                from vjulia_a5_layers import plate_layers
+                form = pdf.pages[first-1].Resources.XObject['/Map']
+                keys = [key.decode() for key in plate_layers(form)]
+                expected = {('sky-'+key if plate=='SLSL1' else key) for key in groups}
+                require(len(keys)==len(set(keys)) and expected<=set(keys) and
+                        set(form.Resources.XObject.keys())=={'/CF-'+key for key in keys},
+                        'A source legend category is missing its own printable vector form')
             if plate=='SLSL1':
                 require(ch['groups']==rec['science']['counts'] and
                         {s['name'] for s in ch['labels'] if s.get('host')}==set(rec['science']['host_labels']),
@@ -686,8 +839,10 @@ def validate(path, receipt, source):
             if ch['catalogued_triangles']:
                 check_orbital_symbols(pdf.pages[first-1].Resources.XObject['/Map'],
                                       pdf.pages[first+5].Resources.XObject['/Symbols'],blue,
-                                      ch['catalogued_triangles'],master,keyfile,receipt['debris_linear_scale'])
+                                      ch['catalogued_triangles'],master,keyfile,receipt['debris_linear_scale'],uniform_keys)
             _,_,sections,_=art.LEGENDS.legend_content(keyfile,'key')
+            if uniform_keys:
+                check_uniform_key(pdf.pages[first+5],sections[0]['keys'])
             for key in sections[0]['keys']:
                 require(key['label'].replace(' / ',' ') in index,'Source symbol or count missing from index')
             for label in ch['labels']:
@@ -722,7 +877,7 @@ def validate(path, receipt, source):
                 for j,(x,y,x2,y2) in enumerate(labels):
                     require(all(x2<=a or c<=x or y2<=b or d<=y for a,b,c,d in labels[j+1:]),
                             'Overlapping map labels')
-        expected_fonts = 5 if edition=='v5.8' else 3 if edition in EDGE_GRID else 2
+        expected_fonts = 4 if expanded else 5 if edition=='v5.8' else 3 if edition in EDGE_GRID else 2
         require(len(receipt['chapters'])==6 and len(fonts)==expected_fonts and ink<=240.01,
                 'Wrong chapter count, fonts or ink limit')
         difference = compare_reassembled(pdf,receipt['chapters'])
@@ -730,12 +885,13 @@ def validate(path, receipt, source):
                     '-sDEVICE=nullpage',str(path)],check=True)
     geometry = 'All 36 full-bleed placements, rotations and red A–F locators verified'
     if edition in EDGE_GRID:
-        locator = ('the v5.6 page 9 grid and both caption positions on every map'
+        locator = ('the 75% locators at the page 9 corner on every map' if expanded else
+                   'the v5.6 page 9 grid and both caption positions on every map'
                    if edition in PAGE9_LOCATOR else 'edge-aligned grids')
         geometry += f', including {locator} and the seven guide map views'
     elif edition=='v5.4':
         geometry += ', including both flush legend edges'
-    return dict(pages=53,map_pages=36,index_pages=12,source_sheets=12,
+    return dict(pages=total_pages,map_pages=36,index_pages=12,source_sheets=12,
                 maximum_ink_percent=round(ink,2),embedded_fonts=sorted(fonts),vector_forms=forms,
                 pdfx='PDF/X-1a:2001 declarations, embedded CMYK output intent and local print preflight',
                 geometry=geometry,

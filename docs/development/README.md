@@ -8,6 +8,7 @@ title: Development records
 [Documentation index](../pages/README.md) · [Historical records](../pages/history/README.md)
 
 - [Starlink Star Light v5 · 23 verified World maps and A3 legends, with the December Los Angeles orbital pair pending](20261129_starlink_star_light_v5.md#production-record)
+- [Julia Bryan-Wilson A5 book · v5.9 style, 66-page proof and print plan](20261129_starlink_star_light_v6.a5.md)
 - [Current World/Japan atlas-optional review: 151 maps and 151 legend/source sheets](../pages/gallery/setouchi-2028.md#current-atlas-optional-review)
 - [Mobile PDF delivery and reproduction: rasterized World atlas](20261114_pdf_optimization_mobile.md)
 - [v4 full-bleed portrait-spread delivery: complete maps, legends, PDFs and EPUBs](20261114_pod_expanded_v4.md)
