@@ -6,7 +6,13 @@ plates for 1 August 1973 and 1 August 2026.
 
 ## Brooklyn A5 edition status
 
-**v5.9 is the current digital proof.** The A5 interior has 66 pages.
+**v5.9 is the current digital proof.** The 30 November 2026 publication
+commit contains the 66-page A5 interior, one layered SVG per page and a ZIP
+of all 66 SVGs.
+[Publication commit f48c291](https://github.com/bdekoz/cartofreako/commit/f48c291f21fbf1f4801bcf7db788b4c54bf90708) ·
+[Print PDF](../../output/starlink-star-light-v5.9-vjulia-a5/vjulia-starlink-star-light-v5.9-a5.pdf) ·
+[Layered SVGs (ZIP)](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/vjulia-starlink-star-light-v5.9-a5-svg-pages.zip)
+
 Page 1 sets the title on four lines in 56 pt Atkinson Hyperlegible Bold,
 twice its v5.8 size. The 9.5 pt italic preparation credit reads at 90°
 to the title. Page 2 gives the Earth observations. On page 3, six labeled
@@ -14,8 +20,6 @@ crops correspond to the A–F regions on the full map below. One horizontal
 line marks the middle of the fold and paired vertical lines show the
 column overlaps. Contents has its own page 4, facing the archive notes
 on page 5. The Coda on page 66 uses 9 pt body text and a 6 pt footer.
-[Print PDF](../../output/starlink-star-light-v5.9-vjulia-a5/vjulia-starlink-star-light-v5.9-a5.pdf) ·
-[Edition receipt](../../output/starlink-star-light-v5.9-vjulia-a5/edition.json)
 
 Before each map, a two-page opening reverses the map palette. Both pages
 use full-bleed amber (`#fcc553`) with wine lettering (`#240413`). The left
@@ -81,31 +85,38 @@ The A–F locator, map callouts and printed Starlink NORAD IDs have their
 own layers. Index pages group the swatch, label and count for each key.
 
 The v5.8 page 49 global panel F is page 63 in this edition.
-[Page 63 SVG](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/page-63.svg) ·
-[All 66 SVGs (ZIP)](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/vjulia-starlink-star-light-v5.9-a5-svg-pages.zip) ·
-[Page and layer manifest](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/manifest.json)
+[Page 63 SVG](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/page-63.svg)
 
 ### Rebuild the A5 edition
 
-```sh
-make publication-vjulia-a5
-make check-publication-vjulia-a5
-```
+| Task | Command |
+| --- | --- |
+| Verify the committed PDF and SVG bundle against the source plates | `make check-publication-vjulia-a5` |
+| Rebuild the PDF, layered SVG pages and ZIP | `make publication-vjulia-a5` |
+| Export the SVG pages and ZIP again from the existing PDF | `make publication-vjulia-a5-svg` |
 
-These commands build and check v5.9. To export SVGs directly from the
-approved PDF, run `make publication-vjulia-a5-svg`.
-To check an earlier PDF, set the
-output directory for that edition, for example
-`make check-publication-vjulia-a5 PUBLICATION_VJULIA_A5_OUTPUT=output/starlink-star-light-v5.4-vjulia-a5`.
-The builder uses the sibling Izzi
-checkout for print color conversion. It requires Inkscape, Poppler,
+The full check reads the locally generated Brooklyn plates under
+`output/starlink-star-light-v5/vjulia/`. On a fresh checkout, run
+`make starlink-star-light-v5` before checking the committed proof.
+The book rebuild runs that step automatically if either Brooklyn observation
+manifest is missing. [Source plate build instructions](20261129_starlink_star_light_v5.md#retrieve-one-observation-or-rebuild-the-edition)
+
+To check an earlier proof, set `PUBLICATION_VJULIA_A5_OUTPUT` to its
+directory, for example `make check-publication-vjulia-a5 PUBLICATION_VJULIA_A5_OUTPUT=output/starlink-star-light-v5.8-vjulia-a5`.
+The builder uses the sibling Izzi checkout (`../izzi`) for print color
+conversion. It requires Inkscape, Poppler,
 Ghostscript, its CMYK profile, and Python with ReportLab, lxml, Pillow,
 FontTools, NumPy and pikepdf. [Edition builder](../../scripts/build-vjulia-a5.py)
 
-The current proof passed local print preflight on all 66 pages. The
-36 map panels and the reading guide contain 312 locator text runs at
-5 pt. All 66 layered SVGs passed the bundle check. Independent PDF/X
-certification and a bound print proof remain open.
+**Verified 1 December 2026.** Ghostscript decoded all 66 pages. Local
+preflight measured peak total ink at 239.61% and checked the 312 A–F
+letters and caption text runs at 5 pt across the 36 map panels and the
+reading guide. All 66 standalone SVGs matched their copies in the ZIP.
+The edition receipt records the PDF’s SHA-256. The SVG manifest records
+the ZIP and individual page hashes. Independent PDF/X certification and
+a bound print proof remain open.
+[Edition receipt](../../output/starlink-star-light-v5.9-vjulia-a5/edition.json) ·
+[SVG page and layer manifest](../../output/starlink-star-light-v5.9-vjulia-a5/svg-pages/manifest.json) ·
 [Interior preflight](../../scripts/vjulia_a5_check.py)
 
 ## vjulia A5 print plan for IngramSpark

@@ -42,6 +42,7 @@ AAO prefix.
 | Generate SVG, PDF, PNG, thumbnails, slices, and projection families | [Generation guide](getting-started/generation.md) |
 | Reuse approved line weights, colors, honeycombs and native swarm rendering | [Default generation styles](getting-started/generation-styles.md) |
 | Build the wine/amber atlas with separate map and attribution sheets | [Atlas defaults and build stages](getting-started/generation-styles.md#setouchi-st2-print-layout), [completed Stage 0/1 record](../development/20261108_anthropocene_ocean_temperature_stage_1.md) |
+| Read or rebuild the Julia Bryan-Wilson A5 book | [v5.9 print PDF and layered SVGs](../development/20261129_starlink_star_light_v6.a5.md#brooklyn-a5-edition-status) · [Build and verification commands](../development/20261129_starlink_star_light_v6.a5.md#rebuild-the-a5-edition) |
 | Reproduce and inspect the optional ocean and derived climate reviews | [Stage 1 methods and commands](../development/20261108_anthropocene_ocean_temperature_stage_1.md#reproduction-and-verification), [Stage 2 results and commands](../development/20261108_anthropocene_ocean_temperature_stage_2.md#delivery-reproducibility-and-final-checks) |
 | Understand the selected profile, pass evaluation, and exact versus family workflows | [Generation methods and decision record](getting-started/generation-methods.md) |
 | Review the complete Stage 13 development manifest | [Stage 13 convergence notes](../development/20260815_stage-13.md) |
